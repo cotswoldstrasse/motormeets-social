@@ -60,8 +60,16 @@ ICON = {
 def page(inner, n, total, bg=None, extra_css=''):
     """One 1080x1440 slide. bg: None (green), CREAM or YELLOW."""
     st = f' style="background:{bg};color:{INK if bg in (CREAM, YELLOW) else "#fff"}"' if bg else ''
+    light = ''
+    if bg in (CREAM, YELLOW):
+        # Light backgrounds: green headline accents, dark secondary text, white cards, green pills.
+        accent = GREEN if bg == YELLOW else '#B7861F'
+        light = (f'h1{{color:{GREEN}}} .y{{color:{accent}}} .eye{{color:{GREEN}}} .loc,.ig{{color:#3E433D}} .loc svg,.ig svg{{stroke:{GREEN}}}'
+                 f' .card{{background:#fff;box-shadow:0 24px 50px rgba(18,59,41,.16)}} .ch{{background:{CREAM}}}'
+                 f' .pill{{background:{GREEN};color:#fff}} .num{{color:rgba(18,59,41,.45)}} .ring{{border-color:rgba(18,59,41,.07)}}'
+                 f' .when-small{{color:#3E433D !important}}')
     num = f'<span class="num">{n} / {total}</span>' if total > 1 else ''
-    return f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}{extra_css}</style></head><body><div class="s"{st}><div class="ring"></div>{inner}{num}</div></body></html>'
+    return f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}{light}{extra_css}</style></head><body><div class="s"{st}><div class="ring"></div>{inner}{num}</div></body></html>'
 
 
 def top(label, on='green'):
@@ -81,8 +89,9 @@ def headline(l1, l2=None, eye=None, loc=None, size=None):
 
 
 def when(big, small=None):
+    """Big date line plus a smaller line underneath."""
     return (f'<div style="display:flex;flex-direction:column;gap:8px"><span style="font-family:BC;font-weight:800;font-size:64px;line-height:1">{big}</span>'
-            + (f'<span style="font-size:30px;color:{SAGE};line-height:1.35">{small}</span>' if small else '') + '</div>')
+            + (f'<span class="when-small" style="font-size:30px;color:{SAGE};line-height:1.35">{small}</span>' if small else '') + '</div>')
 
 
 def card(head, rows):

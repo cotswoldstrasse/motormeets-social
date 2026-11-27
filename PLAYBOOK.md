@@ -28,7 +28,8 @@ The site is https://motormeets.co.uk, a UK car events listing site. The owner is
 - **Only real facts**: dates, times, prices and venues from the Motor Meets database or the organiser's own website. Never invent or guess a time, price, lot or detail. If a fact isn't confirmed, leave it out.
 - If the listing and the organiser's site disagree (e.g. poster says Saturday, listing says Sunday), leave that event out.
 - Photos: only use an event's own listing image (it's the organiser's promo image for that event). Never use auction houses' lot photos. Crop out any text, dates or logos baked into the image. If a photo is low-res, a graphic, or just a logo, use an icon tile instead.
-- Style: same as everything so far (green #123B29, yellow #F2B632, cream #F3F0E8, Barlow Condensed headlines, Archivo body, new wide-MM logo). Use `kit/mm.py`, which has all of this built in. Alternate the end slide yellow; vary cover backgrounds over the weeks (green with hero photo, cream, yellow).
+- Style: same as everything so far (green #123B29, yellow #F2B632, cream #F3F0E8, Barlow Condensed headlines, Archivo body, new wide-MM logo). Use `kit/mm.py`, which has all of this built in.
+- **Cycle the colours. The grid must not look all green.** About **1 post in 3 has a cream or yellow first slide** (the first slide is what shows in the grid). Check the `cover` colour of the last few entries in `posts-log.md`: if the last two covers were green, this one's cover must be cream or yellow (alternate between cream and yellow when you do). For a light cover use `page(..., bg=CREAM)` or `page(..., bg=YELLOW)` with `top(label, on='cream')` / `top(label, on='yellow')`; the kit restyles text, cards and pills for light backgrounds automatically. `hero()` photos only suit green slides, so on a light cover use photo tiles in `tile_list()` instead. Inner slides can stay green; the end slide is always yellow.
 
 ## Tools you'll use
 
@@ -104,7 +105,7 @@ git -C /home/claude/motormeets-social push origin main
 Caption pattern: a short hook line, one line per event with emoji, day, name, @venue and one key detail, then a question ("Where are you heading? 👇"), then "Every event is on motormeets.co.uk (link in bio)", then 5 hashtags.
 
 ### 8. Log it and report
-Append a line to `posts-log.md` (date, post type, region/topic, venues featured, Metricool post id) and push.
+Append a line to `posts-log.md` (date, post type, region/topic, venues featured, **cover colour**, Metricool post id) and push.
 Then finish with a short message for Sam:
 - what the post is and when it's set to go out
 - the Metricool link from the response (`plannerUrl`)
