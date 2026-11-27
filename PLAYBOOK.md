@@ -35,7 +35,7 @@ The site is https://motormeets.co.uk, a UK car events listing site. The owner is
 - **Supabase** (project `bmvsmdlexucbasfgabyn`) via the Supabase MCP `execute_sql`: event data.
 - **Metricool** MCP: brand/blog id `7180180`, Instagram `motormeetsuk`, timezone Europe/London.
 - **This repo** (`cotswoldstrasse/motormeets-social`): clone it, add the images, push. Images are served publicly from `https://raw.githubusercontent.com/cotswoldstrasse/motormeets-social/main/<folder>/<file>.jpg`, which is how Metricool gets them.
-- **Built-in browser on Sam's computer** (mcp__remote-devices__Claude_Browser__* tools), if available: the only way to download event images (Supabase storage isn't reachable from the cloud container) and to check Instagram handles. If it's not available, make the post with icon tiles only and say so in your final message.
+- **Event photos**: from the `event-images` branch of this repo (see step 3). Supabase storage isn't reachable from the cloud workspace, so don't try it directly.
 - Playwright + Chromium are pre-installed for rendering; `kit/mm.py` uses them.
 
 ## Step by step
@@ -55,16 +55,16 @@ Useful columns: `e.title, e.start_date, e.end_date, e.start_time, e.price_text, 
 - Picks should be the most interesting, varied events (racing, rallies, shows, auctions, big meets), not five identical cars & coffee mornings. Avoid repeating the same venue every week.
 - For the top picks, check the organiser's own website (WebFetch on `ticket_url`/`official_url`) to confirm dates, times and prices before using them.
 
-### 3. Get images (only if the browser tools are available)
-Open https://motormeets.co.uk/ in the built-in browser, then fetch the image there and return it as base64:
-```js
-const b = await fetch('https://bmvsmdlexucbasfgabyn.supabase.co/storage/v1/object/public/event-images/<id>-1200.webp').then(r=>r.blob());
-JSON.stringify({img: await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)}), pad:'x'.repeat(200000)})
+### 3. Get images (from the `event-images` branch; no browser needed)
+A daily GitHub Action (`.github/workflows/mirror-event-images.yml`) copies the photo of every upcoming event (next 35 days) into the `event-images` branch of this repo. Fetch it:
 ```
-The padding forces the result into a tool-results file. Decode it from that file with `python3 -I` (regex `base64,([A-Za-z0-9+/=]+)`), save as JPG, and Read it to check it before using it.
+git clone --depth 1 -b event-images https://github.com/cotswoldstrasse/motormeets-social /home/claude/event-images
+```
+`index.json` lists each event with a photo: `id`, `slug`, `title`, `start_date`, `url`, `file` (e.g. `<id>.webp`). Match on `slug` (= `carevents_events.slug`) or on the image id in `image_large_url` (`.../event-images/<id>-1200.webp`). Convert with PIL to JPG and **Read it to check it** before using it (crop out any baked-in text/dates/logos).
+If an event you want isn't in the branch (e.g. added today), you can run the workflow on demand: `gh api -X POST repos/cotswoldstrasse/motormeets-social/actions/workflows/mirror-event-images.yml/dispatches -f ref=main`, wait for it to finish, then fetch the branch again. Otherwise use an icon tile.
 
-### 4. Check Instagram handles (only if the browser tools are available)
-In the browser, go to https://www.instagram.com/ and fetch `/<handle>/` from the page: a real profile returns a title like `Name (@handle) • Instagram`, a missing one returns just `Instagram`. Reject obvious fakes (a handful of followers, no posts). Known-good handles are listed below. Never tag a handle you couldn't confirm.
+### 4. Check Instagram handles
+Use the known-good list below first. For anything else, take `carevents_venues.instagram_url` from the database, and if the built-in browser tools happen to be available, confirm it: go to https://www.instagram.com/ and fetch `/<handle>/` from the page (a real profile's title is `Name (@handle) • Instagram`; a missing one is just `Instagram`; reject obvious fakes with a handful of followers). If you can't confirm a handle, mention it in the caption only if it came from the database, and don't add it as an image tag. Never guess a handle.
 
 ### 5. Build and check the slides
 ```python
