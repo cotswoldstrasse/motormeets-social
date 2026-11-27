@@ -2,45 +2,74 @@
 `event-images` branch. The weekly post tasks run in a cloud workspace that can reach GitHub
 but not Supabase storage, so they fetch photos from that branch instead.
 
-Output: out/<image-id>.webp (1200px) and out/index.json listing every event with a photo.
-"""
-import json, os, re, sys, datetime, urllib.request
+Works only from public pages: the sitemap lists every event page (its date is the end of the
+slug), and each event page's og:image points at its photo. No keys needed.
 
-SUPABASE = 'https://bmvsmdlexucbasfgabyn.supabase.co'
-# Publishable (public, read-only) key; the website itself ships it to every visitor.
-KEY = os.environ.get('SUPABASE_PUBLISHABLE_KEY', 'sb_publishable_nhkhy88rvvUQObheTgZVQw_5xAudvu2')
+Output: out/<image-id>.webp and out/index.json listing every upcoming event that has a photo.
+"""
+import datetime, html, json, os, re, sys, urllib.request
+from concurrent.futures import ThreadPoolExecutor
+
+SITE = 'https://motormeets.co.uk'
 DAYS = int(os.environ.get('DAYS_AHEAD', '35'))
+UA = {'User-Agent': 'motormeets-social-mirror/1.0 (+https://github.com/cotswoldstrasse/motormeets-social)'}
+
+
+def get(url, timeout=60):
+    return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout).read()
+
 
 today = datetime.date.today()
 end = today + datetime.timedelta(days=DAYS)
-q = (f'{SUPABASE}/rest/v1/carevents_events?select=slug,title,start_date,image_large_url,image_kind,image_width'
-     f'&status=eq.published&start_date=gte.{today}&start_date=lte.{end}&image_large_url=not.is.null&limit=5000')
-req = urllib.request.Request(q, headers={'apikey': KEY})
-rows = json.load(urllib.request.urlopen(req, timeout=60))
-print(f'{len(rows)} upcoming events with images ({today} to {end})')
+locs = re.findall(r'<loc>([^<]+)</loc>', get(f'{SITE}/sitemap.xml').decode())
+events = []
+for u in locs:
+    m = re.search(r'/event/(.+-(\d{4}-\d{2}-\d{2}))$', u)
+    if m:
+        d = datetime.date.fromisoformat(m.group(2))
+        if today <= d <= end:
+            events.append((u, m.group(1), d))
+print(f'{len(events)} event pages between {today} and {end}')
+
+
+def page_info(item):
+    url, slug, d = item
+    try:
+        t = get(url).decode('utf-8', 'ignore')
+    except Exception:
+        return None
+    img = re.search(r'property="og:image" content="([^"]*event-images/([a-z0-9]+)-\d+\.webp)"', t)
+    if not img:
+        return None
+    title = re.search(r'property="og:title" content="([^"]*)"', t)
+    return {'id': img.group(2), 'slug': slug, 'start_date': str(d), 'url': url,
+            'title': html.unescape(title.group(1)) if title else slug, 'file': f'{img.group(2)}.webp'}
+
+
+with ThreadPoolExecutor(8) as ex:
+    index = [r for r in ex.map(page_info, events) if r]
+print(f'{len(index)} of them have a photo')
 
 os.makedirs('out', exist_ok=True)
-index, seen, ok, fail = [], set(), 0, 0
-for r in rows:
-    m = re.search(r'event-images/([a-z0-9]+)-', r['image_large_url'] or '')
-    if not m:
-        continue
-    iid = m.group(1)
-    index.append({'id': iid, 'slug': r['slug'], 'title': r['title'], 'start_date': r['start_date'],
-                  'kind': r['image_kind'], 'width': r['image_width'], 'file': f'{iid}.webp'})
-    if iid in seen:
-        continue
-    seen.add(iid)
+
+
+def download(iid):
     for size in (1200, 800, 320):
         try:
-            data = urllib.request.urlopen(f'{SUPABASE}/storage/v1/object/public/event-images/{iid}-{size}.webp', timeout=60).read()
-            open(f'out/{iid}.webp', 'wb').write(data); ok += 1
-            break
+            data = get(f'https://bmvsmdlexucbasfgabyn.supabase.co/storage/v1/object/public/event-images/{iid}-{size}.webp')
+            open(f'out/{iid}.webp', 'wb').write(data)
+            return True
         except Exception:
             continue
-    else:
-        fail += 1
-json.dump(index, open('out/index.json', 'w'), indent=1)
-print(f'downloaded {ok} images, {fail} failed')
-if ok == 0 and rows:
+    return False
+
+
+ids = sorted({r['id'] for r in index})
+with ThreadPoolExecutor(8) as ex:
+    results = list(ex.map(download, ids))
+ok = sum(results)
+index = [r for r in index if os.path.exists(f"out/{r['file']}")]
+json.dump(sorted(index, key=lambda r: (r['start_date'], r['slug'])), open('out/index.json', 'w'), indent=1)
+print(f'downloaded {ok} images, {len(ids) - ok} failed')
+if ids and ok == 0:
     sys.exit(1)
