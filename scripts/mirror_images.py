@@ -7,7 +7,7 @@ slug), and each event page's og:image points at its photo. No keys needed.
 
 Output: out/<image-id>.webp and out/index.json listing every upcoming event that has a photo.
 """
-import datetime, html, json, os, re, sys, urllib.request
+import datetime, html, json, os, re, sys, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 SITE = 'https://motormeets.co.uk'
@@ -15,8 +15,17 @@ DAYS = int(os.environ.get('DAYS_AHEAD', '35'))
 UA = {'User-Agent': 'motormeets-social-mirror/1.0 (+https://github.com/cotswoldstrasse/motormeets-social)'}
 
 
-def get(url, timeout=60):
-    return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout).read()
+def get(url, timeout=60, tries=5):
+    """Polite fetch: backs off when the site says 429 Too Many Requests."""
+    for attempt in range(tries):
+        try:
+            return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout).read()
+        except urllib.error.HTTPError as e:
+            if e.code == 429 and attempt < tries - 1:
+                wait = e.headers.get('Retry-After')
+                time.sleep(min(float(wait), 60) if wait and wait.replace('.', '').isdigit() else 5 * (attempt + 1))
+                continue
+            raise
 
 
 today = datetime.date.today()
@@ -52,8 +61,12 @@ def page_info(item):
             'title': html.unescape(title.group(1)) if title else slug, 'file': f'{iid}.webp'}
 
 
-with ThreadPoolExecutor(4) as ex:
-    index = [r for r in ex.map(page_info, events) if r]
+index = []
+for item in events:  # one page at a time, gently, so the site doesn't rate-limit us
+    r = page_info(item)
+    if r:
+        index.append(r)
+    time.sleep(0.5)
 print(f'{len(index)} of them have a photo', STATS)
 
 os.makedirs('out', exist_ok=True)
