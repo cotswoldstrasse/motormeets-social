@@ -42,15 +42,14 @@ def page_info(item):
     except Exception as e:
         STATS['fetch_error:' + type(e).__name__ + ':' + str(getattr(e, 'code', ''))] = STATS.get('fetch_error:' + type(e).__name__ + ':' + str(getattr(e, 'code', '')), 0) + 1
         return None
-    img = re.search(r'event-images/([a-z0-9]+)-\d+\.webp', t)
-    if not img:
+    m = re.search(r'event-images/([a-z0-9]+)-\d+\.webp', t)
+    if not m:
         STATS['no_image'] = STATS.get('no_image', 0) + 1
         return None
-    img = (None, None, img.group(1))
-    img = type('M', (), {'group': lambda self, i: img[i]})()
+    iid = m.group(1)
     title = re.search(r'property="og:title" content="([^"]*)"', t)
-    return {'id': img.group(2), 'slug': slug, 'start_date': str(d), 'url': url,
-            'title': html.unescape(title.group(1)) if title else slug, 'file': f'{img.group(2)}.webp'}
+    return {'id': iid, 'slug': slug, 'start_date': str(d), 'url': url,
+            'title': html.unescape(title.group(1)) if title else slug, 'file': f'{iid}.webp'}
 
 
 with ThreadPoolExecutor(4) as ex:
