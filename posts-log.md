@@ -15,3 +15,4 @@ Cover colour = the first slide's background (green / cream / yellow). Aim for ab
 - 2026-11-20 · weekend · East Midlands · Great Northern Classics, Cadwell Park, Donington, Newark · cover green (photo) · manual
 - 2026-11-24 · under the hammer (auctions) · national · Mathewsons, Manor Park Classics · cover green · manual
 - 2026-11-27 · big ones this weekend · national · Historics/Mercedes-Benz World, Santa Pod, Spedeworth, Croft, Hednesford · cover green (photo) · Metricool 444248590 (published)
+- 2026-11-28 · email alerts launch · national · n/a · cover yellow · Metricool 444446459 (draft)
