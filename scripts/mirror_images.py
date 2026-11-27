@@ -15,7 +15,7 @@ today = datetime.date.today()
 end = today + datetime.timedelta(days=DAYS)
 q = (f'{SUPABASE}/rest/v1/carevents_events?select=slug,title,start_date,image_large_url,image_kind,image_width'
      f'&status=eq.published&start_date=gte.{today}&start_date=lte.{end}&image_large_url=not.is.null&limit=5000')
-req = urllib.request.Request(q, headers={'apikey': KEY, 'Authorization': f'Bearer {KEY}'})
+req = urllib.request.Request(q, headers={'apikey': KEY})
 rows = json.load(urllib.request.urlopen(req, timeout=60))
 print(f'{len(rows)} upcoming events with images ({today} to {end})')
 
