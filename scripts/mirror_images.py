@@ -32,23 +32,30 @@ for u in locs:
 print(f'{len(events)} event pages between {today} and {end}')
 
 
+STATS = {}
+
+
 def page_info(item):
     url, slug, d = item
     try:
         t = get(url).decode('utf-8', 'ignore')
-    except Exception:
+    except Exception as e:
+        STATS['fetch_error:' + type(e).__name__ + ':' + str(getattr(e, 'code', ''))] = STATS.get('fetch_error:' + type(e).__name__ + ':' + str(getattr(e, 'code', '')), 0) + 1
         return None
-    img = re.search(r'property="og:image" content="([^"]*event-images/([a-z0-9]+)-\d+\.webp)"', t)
+    img = re.search(r'event-images/([a-z0-9]+)-\d+\.webp', t)
     if not img:
+        STATS['no_image'] = STATS.get('no_image', 0) + 1
         return None
+    img = (None, None, img.group(1))
+    img = type('M', (), {'group': lambda self, i: img[i]})()
     title = re.search(r'property="og:title" content="([^"]*)"', t)
     return {'id': img.group(2), 'slug': slug, 'start_date': str(d), 'url': url,
             'title': html.unescape(title.group(1)) if title else slug, 'file': f'{img.group(2)}.webp'}
 
 
-with ThreadPoolExecutor(8) as ex:
+with ThreadPoolExecutor(4) as ex:
     index = [r for r in ex.map(page_info, events) if r]
-print(f'{len(index)} of them have a photo')
+print(f'{len(index)} of them have a photo', STATS)
 
 os.makedirs('out', exist_ok=True)
 
