@@ -16,3 +16,4 @@ Cover colour = the first slide's background (green / cream / yellow). Aim for ab
 - 2026-11-24 · under the hammer (auctions) · national · Mathewsons, Manor Park Classics · cover green · manual
 - 2026-11-27 · big ones this weekend · national · Historics/Mercedes-Benz World, Santa Pod, Spedeworth, Croft, Hednesford · cover green (photo) · Metricool 444248590 (published)
 - 2026-11-28 · email alerts launch · national · n/a · cover yellow · Metricool 444449207 (scheduled 17:30 27 Nov)
+- 2026-11-29 · rainy day museums · national · British Motor Museum, Haynes, Coventry Transport Museum, Lakeland, Brooklands, Great British Car Journey · cover cream · Metricool (pending)
