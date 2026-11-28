@@ -19,6 +19,8 @@ The site is https://motormeets.co.uk, a UK car events listing site. The owner is
 4. **Coming up this month**: the biggest shows and events in the next 4 weeks across the UK.
 5. **Add your event**: for organisers. Send a link at motormeets.co.uk/submit and we'll pick up the details; every event is checked by a person before it goes live.
 
+**Spares (ready-made posts in `spares/`):** if none of the rotation options has strong, confirmed material this week (e.g. no interesting auctions, nothing new to spotlight), use a spare instead. Each folder in `spares/` has the slides, a story image and a README with the caption and a check to do first. Use the slides as they are (copy them to the dated folder), do the README's check, and in `posts-log.md` log it with type "spare: <name>". Then move its folder to `spares/used/` so it isn't used twice. Never use a spare whose check fails. Only one spare at a time; prefer real rotation content when there is some.
+
 ## House rules (Sam's, non-negotiable)
 
 - Write as **we/us**, never I/me.
@@ -106,11 +108,17 @@ Caption pattern: a short hook line, one line per event with emoji, day, name, @v
 
 ### 8. Log it and report
 Append a line to `posts-log.md` (date, post type, region/topic, venues featured, **cover colour**, Metricool post id) and push.
-Then finish with a short message for Sam:
+Then finish with a short message for Sam. **Sam is new to Instagram and wants step-by-step instructions on every post, with anything different from usual pointed out clearly.** The message has:
 - what the post is and when it's set to go out
 - the Metricool link from the response (`plannerUrl`)
-- anything left out and why, and whether images were used (if the browser wasn't available, say so)
-- a reminder: check it, switch it from draft to scheduled, and after it posts share it to the story with a link sticker.
+- anything left out and why, and whether images were used
+- **"⚠️ Different this time:"** a line at the top for anything that isn't the normal routine (a story image to post by hand, a link sticker, a highlight to save to, a spare being used, a tag that couldn't be added). If nothing is different, say "Normal routine".
+- **"Your steps"**, numbered, phone-level detail. The normal routine is:
+  1. Open the draft in Metricool (link above), check the slides and caption.
+  2. Switch it from **Draft** to **Scheduled** (or Publish now) and save.
+  3. When it's posted, open it in Instagram, tap the paper plane → **Add to story** → **Your story**.
+  4. Optional: tap **Highlight** on that story and add it to **This weekend** (weekend posts only).
+  If there's a story image (announcements/spares), replace step 3 with: save the story image to your phone → Instagram **+** → **Story** → pick the image → sticker icon → **Link** → paste https://motormeets.co.uk → drag it into the gap under the arrow → **Your story** → then **Highlight** → the highlight named in the README.
 
 ## Known-good Instagram handles (checked)
 mercedesbenzworld, historicsauctions, santapodraceway, croftcircuit, spedeworthmotorsports, arlington_stadium, caffeineandmachine, goodwoodmotorcircuit, theaubreyhalls, berwickservicestation, greatnorthernclassics, cadwellpark_msv, doningtonpark, newarkshowground, project.drive, mathewsonsclassiccarsltd (NOT dtmathewsons, which is deleted), manorparkclassics, angliacarauctions, hampsonauctions, thepistonclubhq, themotoristhub.
