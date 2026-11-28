@@ -1,0 +1,21 @@
+# Comment picks (for Sam to paste)
+
+Sam wants a few posts from venues/organisers to comment on as @motormeetsuk. **You never post, like or comment yourself.** You find the posts and write the comments; Sam copies and pastes them.
+
+## Finding posts
+- Use the built-in browser (instagram.com, not signed in is fine). Open a profile, `find` "/p/" for post links, open a post, and read its caption with JS: `document.querySelector('meta[property="og:description"]').content` (gives likes, date and full caption). Don't call Instagram's API endpoints.
+- Venues to check: the known-good handles in PLAYBOOK.md, plus `instagram_url` of venues with published events in the next 7 days (Supabase). Prefer smaller venues/clubs (under ~20k followers) and posts from the last 2 days.
+- Skip: posts already in `comments-log.md`, anything sad/serious (closures, deaths, accidents), giveaways, pure adverts for unrelated products, posts with comments turned off, and venues commented on in the last 7 days.
+- Aim for 5 picks across different venues/regions. Don't use Oxford/Oxfordshire venues more than once a week.
+
+## Writing the comments
+- Voice: Motor Meets, "we/us", friendly, short (1–2 sentences), one or two emoji max.
+- React to something specific in the post (a car, the weather, a guest, the food), or ask a genuine question.
+- Only facts from the post or our database. No made-up claims.
+- At most ONE comment per batch mentions Motor Meets / motormeets.co.uk, and only where it fits naturally (e.g. "your Sunday meets are on Motor Meets").
+- If we've featured that venue in a post recently (see posts-log.md), it's fine to say so.
+
+## Output for Sam
+Numbered list. For each: venue + one-line what the post is about + date, the post link, the comment in a quote block ready to copy. End with: "Like each post too, and reply to anyone who answers."
+
+Append each pick to `comments-log.md` (date · handle · post URL) and push.
