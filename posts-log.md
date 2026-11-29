@@ -17,3 +17,4 @@ Cover colour = the first slide's background (green / cream / yellow). Aim for ab
 - 2026-11-27 · big ones this weekend · national · Historics/Mercedes-Benz World, Santa Pod, Spedeworth, Croft, Hednesford · cover green (photo) · Metricool 444248590 (published)
 - 2026-11-28 · email alerts launch · national · n/a · cover yellow · Metricool 444449207 (scheduled 17:30 27 Nov)
 - 2026-11-28 · rainy day museums · national · British Motor Museum, Haynes, Coventry Transport Museum, Lakeland, Brooklands, Great British Car Journey · cover cream · Metricool 445316733 (scheduled 11:00 28 Nov)
+- 2026-11-30 · this week (midweek Tue–Thu) · national · The Piston Club, Caffeine & Machine (Hill/Bowl/Hut), Mathewsons, Re:Fuel, Ace Cafe, Silverstone Museum, Haynes · cover green · Metricool 446639659 (draft, 08:00 30 Nov)
