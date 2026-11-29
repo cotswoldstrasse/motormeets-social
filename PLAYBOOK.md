@@ -33,6 +33,8 @@ The site is https://motormeets.co.uk, a UK car events listing site. The owner is
 - Style: same as everything so far (green #123B29, yellow #F2B632, cream #F3F0E8, Barlow Condensed headlines, Archivo body, new wide-MM logo). Use `kit/mm.py`, which has all of this built in.
 - **Cycle the colours. The grid must not look all green.** About **1 post in 3 has a cream or yellow first slide** (the first slide is what shows in the grid). Check the `cover` colour of the last few entries in `posts-log.md`: if the last two covers were green, this one's cover must be cream or yellow (alternate between cream and yellow when you do). For a light cover use `page(..., bg=CREAM)` or `page(..., bg=YELLOW)` with `top(label, on='cream')` / `top(label, on='yellow')`; the kit restyles text, cards and pills for light backgrounds automatically. `hero()` photos only suit green slides, so on a light cover use photo tiles in `tile_list()` instead. Inner slides can stay green; the end slide is always yellow.
 
+**Story images (1080×1920):** never print the web address on a story. It can't be tapped; Sam adds a real link sticker instead. End the story with a short call to action and a down arrow (e.g. "FIND ONE NEAR YOU ↓"), then leave the **bottom ~500px completely empty** so there's room for the link sticker and a row of @mention stickers. Feed slides keep "motormeets.co.uk" (captions say "link in bio").
+
 ## Tools you'll use
 
 - **Supabase** (project `bmvsmdlexucbasfgabyn`) via the Supabase MCP `execute_sql`: event data.
