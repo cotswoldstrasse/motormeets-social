@@ -2,7 +2,7 @@
 
 How the weekly @motormeetsuk posts are made. Every scheduled run starts fresh: read this whole file first and follow it exactly.
 
-The site is https://motormeets.co.uk, a UK car events listing site. The owner is Sam. He approves every post himself in Metricool, so **you only ever create drafts. Never publish or schedule a live post.**
+The site is https://motormeets.co.uk, a UK car events listing site. The owner is Sam. **Schedule every post to go live automatically at its slot (`"draft": false`).** Sam asked for this on 30 Nov 2026, after a draft was missed and never went out. He can still check or change a post in Metricool before it goes live.
 
 ## The weekly rhythm (3 posts a week, Metricool allows 20 a month)
 
@@ -91,10 +91,10 @@ git -C /home/claude/motormeets-social commit -m "Add <post> images"
 git -C /home/claude/motormeets-social push origin main
 ```
 
-### 7. Create the Metricool DRAFT
+### 7. Schedule the Metricool post
 `createScheduledPost` with blogId `7180180`, date = the posting slot above, and `info` like:
 ```json
-{"draft": true, "autoPublish": true, "providers": [{"network":"instagram"}],
+{"draft": false, "autoPublish": true, "providers": [{"network":"instagram"}],
  "publicationDate": {"dateTime":"YYYY-MM-DDTHH:MM:00","timezone":"Europe/London"},
  "media": ["https://raw.githubusercontent.com/cotswoldstrasse/motormeets-social/main/<folder>/slide-1.jpg", "..."],
  "mediaAltText": ["short description of each slide", "..."],
@@ -104,7 +104,7 @@ git -C /home/claude/motormeets-social push origin main
    "carouselTags": {"0": [{"username":"handle","x":0.2,"y":0.975}, {"username":"handle2","x":0.45,"y":0.975}]}}}
 ```
 **Tag placement:** tags show as bubbles when tapped, so keep them off the text. Put them along the very bottom strip of the slide (y 0.97–0.98), spread across x 0.15–0.85. Tag the venue/organiser on the slide about their event, and all of them on the cover. Max ~5 per slide.
-**Always `"draft": true`.** Never create a non-draft post.
+**Always `"draft": false`** so it goes live automatically. The slot must be in the future: if it has already passed, use the next slot, or 10 minutes from now for a time-sensitive post.
 
 Caption pattern: a short hook line, one line per event with emoji, day, name, @venue and one key detail, then a question ("Where are you heading? 👇"), then "Every event is on motormeets.co.uk (link in bio)", then 5 hashtags.
 
@@ -116,10 +116,9 @@ Then finish with a short message for Sam. **Sam is new to Instagram and wants st
 - anything left out and why, and whether images were used
 - **"⚠️ Different this time:"** a line at the top for anything that isn't the normal routine (a story image to post by hand, a link sticker, a highlight to save to, a spare being used, a tag that couldn't be added). If nothing is different, say "Normal routine".
 - **"Your steps"**, numbered, phone-level detail. The normal routine is:
-  1. Open the draft in Metricool (link above), check the slides and caption.
-  2. Switch it from **Draft** to **Scheduled** (or Publish now) and save.
-  3. When it's posted, open it in Instagram, tap the paper plane → **Add to story** → **Your story**.
-  4. Optional: tap **Highlight** on that story and add it to **This weekend** (weekend posts only).
+  1. Nothing to approve: it's scheduled and will go out on its own. Optional: open it in Metricool (link above) to check the slides and caption, and edit it there before it goes out if anything's wrong.
+  2. When it's posted, open it in Instagram, tap the paper plane → **Add to story** → **Your story**.
+  3. Optional: tap **Highlight** on that story and add it to **This weekend** (weekend posts only).
   If there's a story image (announcements/spares), replace step 3 with: save the story image to your phone → Instagram **+** → **Story** → pick the image → sticker icon → **Link** → paste https://motormeets.co.uk → drag it into the gap under the arrow → **Your story** → then **Highlight** → the highlight named in the README.
 
 ## Known-good Instagram handles (checked)
