@@ -12,6 +12,15 @@ The site is https://motormeets.co.uk, a UK car events listing site. The owner is
 | Tuesday evening | Wednesday 12:00 | **The different one**, rotating (see below) |
 | Thursday evening | Friday 09:00 | **Big ones this weekend**, Sat–Sun |
 
+This file is the only place the rules live. Each scheduled task just says which slot to make and points here, so to change how posts are made, change this file.
+
+### What each run makes
+- **Monday 08:00, "This week"** (run Sunday evening): the best midweek car events from Tuesday to Thursday, across the UK (or one strong region if it's quiet; rotate regions). Bike nights, club nights, track evenings, themed meets, auctions: varied and genuinely useful. A single slide or a short carousel (cover + up to 3 event slides + end slide). Story link sticker: https://motormeets.co.uk
+- **Wednesday 12:00, "The different one"** (run Tuesday evening): pick from the rotation below. For auctions, check each auction house's own website for sale dates and standout lots with estimates (no lot photos). 3–6 slides, ending with the yellow end slide. In the message to Sam, say why you picked it. Story link sticker: https://motormeets.co.uk
+- **Friday 09:00, "Big ones this weekend"** (run Thursday evening): Saturday and Sunday, like the 27 Nov post in `posts-log.md`. A cover listing 4 headline events with photo or icon tiles, then one slide per big event (or a combined slide for related events), then the yellow end slide. 4–6 slides. Pick the most exciting, varied events across the UK (racing, rallies, auctions, big shows, big meets). Story link sticker: https://motormeets.co.uk/?view=results&when=weekend
+
+Each run is made the evening before so it picks up events added during the week. Don't make posts ahead of their slot.
+
 **Wednesday rotation:** check `posts-log.md` and pick the next one that wasn't done in the last 3 Wednesdays:
 1. **Under the hammer**: classic car auctions in the next 2–3 weeks, the 3–4 most interesting lots with estimates (aim for one a month).
 2. **Venue spotlight**: one venue with lots of regular events and its weekly line-up. Prefer venues not featured before.
@@ -31,7 +40,7 @@ The site is https://motormeets.co.uk, a UK car events listing site. The owner is
 - If the listing and the organiser's site disagree (e.g. poster says Saturday, listing says Sunday), leave that event out.
 - Photos: only use an event's own listing image (it's the organiser's promo image for that event). Never use auction houses' lot photos. Crop out any text, dates or logos baked into the image. If a photo is low-res, a graphic, or just a logo, use an icon tile instead.
 - Style: same as everything so far (green #123B29, yellow #F2B632, cream #F3F0E8, Barlow Condensed headlines, Archivo body, new wide-MM logo). Use `kit/mm.py`, which has all of this built in.
-- **Cycle the colours. The grid must not look all green.** About **1 post in 3 has a cream or yellow first slide** (the first slide is what shows in the grid). Check the `cover` colour of the last few entries in `posts-log.md`: if the last two covers were green, this one's cover must be cream or yellow (alternate between cream and yellow when you do). For a light cover use `page(..., bg=CREAM)` or `page(..., bg=YELLOW)` with `top(label, on='cream')` / `top(label, on='yellow')`; the kit restyles text, cards and pills for light backgrounds automatically. `hero()` photos only suit green slides, so on a light cover use photo tiles in `tile_list()` instead. Inner slides can stay green; the end slide is always yellow.
+- **Cycle the colours. The grid must not look all green.** About **1 post in 3 has a cream or yellow first slide** (the first slide is what shows in the grid). Check the `cover` colour of the last few entries in `posts-log.md`: if the last two covers were green, this one's cover must be cream or yellow (alternate between cream and yellow when you do). For a light cover use `page(..., bg=CREAM)` or `page(..., bg=YELLOW)` with `top(label, on='cream')` / `top(label, on='yellow')`; the kit restyles text, cards and pills for light backgrounds automatically. `hero()` photos only suit green slides, so on a light cover use photo tiles in `tile_list()` instead. **The colour rule always wins over a hero photo:** if the cover has to be light this week, skip the hero and use photo tiles; if it's green, use a hero photo when a good one exists. Inner slides can stay green; the end slide is always yellow.
 
 **Story images (1080×1920):** never print the web address on a story. It can't be tapped; Sam adds a real link sticker instead. End the story with a short call to action and a down arrow (e.g. "FIND ONE NEAR YOU ↓"), then leave the **bottom ~500px completely empty** so there's room for the link sticker and a row of @mention stickers. Feed slides keep "motormeets.co.uk" (captions say "link in bio").
 
@@ -58,7 +67,7 @@ Useful columns: `e.title, e.start_date, e.end_date, e.start_time, e.price_text, 
 - Region from postcode area: `upper((regexp_match(trim(v.postcode),'^([A-Za-z]{1,2})'))[1])`.
 - Event images: `image_large_url` looks like `.../event-images/<id>-1200.webp`; `-320.webp` also exists for tiles. `image_kind` is 'photo' or 'graphic'.
 - Picks should be the most interesting, varied events (racing, rallies, shows, auctions, big meets), not five identical cars & coffee mornings. Avoid repeating the same venue every week.
-- For the top picks, check the organiser's own website (WebFetch on `ticket_url`/`official_url`) to confirm dates, times and prices before using them.
+- For the top picks, check the organiser's own website to confirm dates, times and prices before using them. **Search first, then fetch:** runs are unattended, and fetching a URL copied straight from the database needs Sam's approval, so it stalls and fails. Instead, WebSearch for the event (e.g. "Donington Stage Rally December 2026"), then WebFetch the organiser's page from the search results. Usually it's the same URL as `ticket_url`/`official_url`. If the organiser's own page can't be found or opened, leave out the details you can't confirm (or the whole event).
 
 ### 3. Get images (from the `event-images` branch; no browser needed)
 A daily GitHub Action (`.github/workflows/mirror-event-images.yml`) copies the photo of every upcoming event (next 35 days) into the `event-images` branch of this repo. Fetch it:
@@ -79,7 +88,7 @@ from mm import *
 Build slides with `page()`, `top()`, `headline()`, `when()`, `card()`, `tile_list()`, `hero()`, `foot()`, `igf()`, `swipe()`, `end_slide()`, then `render(pages, outdir, name)`. It returns each slide's height: **anything over 1440 overflows**, so tighten it (smaller headline, less padding, fewer rows) and render again. Then `contact_sheet()` and **Read the sheet to check every slide by eye**: nothing cut off, nothing overlapping, text readable, no baked-in text from photos showing.
 
 Formats that work:
-- **Weekend / this week:** cover (hero photo + "Big ones / this weekend" + `tile_list` of 4 events + `foot(swipe())`), then one slide per big event (headline, location, `when()`, a `card()` of details, `foot(igf(handle))`), then `end_slide()`.
+- **Weekend / this week:** cover ("Big ones / this weekend" + `tile_list` of 4 events + `foot(swipe())`, plus a hero photo if the cover is green), then one slide per big event (headline, location, `when()`, a `card()` of details, `foot(igf(handle))`), then `end_slide()`.
 - **Single-region weekend post:** one slide: hero photo, "This weekend in the / <REGION>", `tile_list` of 6 events, `foot('Full list, times & map')`.
 - **Auction:** cover with the sales list, one slide per standout lot (year as eyebrow, model as headline, estimate huge in yellow, why it's interesting, card with sale/when/lot), end slide.
 
@@ -117,7 +126,7 @@ Then finish with a short message for Sam. **Sam is new to Instagram and wants st
 - **"⚠️ Different this time:"** a line at the top for anything that isn't the normal routine (a story image to post by hand, a link sticker, a highlight to save to, a spare being used, a tag that couldn't be added). If nothing is different, say "Normal routine".
 - **"Your steps"**, numbered, phone-level detail. The normal routine is:
   1. Nothing to approve: it's scheduled and will go out on its own. Optional: open it in Metricool (link above) to check the slides and caption, and edit it there before it goes out if anything's wrong.
-  2. When it's posted, open it in Instagram, tap the paper plane → **Add to story** → **Your story**.
+  2. When it's posted, open it in Instagram, tap the paper plane → **Add to story** → sticker icon → **Link** → paste the story link for this slot (see "What each run makes"; write the actual link out in the message) → **Your story**.
   3. Optional: tap **Highlight** on that story and add it to **This weekend** (weekend posts only).
   If there's a story image (announcements/spares), replace step 3 with: save the story image to your phone → Instagram **+** → **Story** → pick the image → sticker icon → **Link** → paste https://motormeets.co.uk → drag it into the gap under the arrow → **Your story** → then **Highlight** → the highlight named in the README.
 
