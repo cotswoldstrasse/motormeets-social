@@ -20,3 +20,4 @@ Cover colour = the first slide's background (green / cream / yellow). Aim for ab
 - 2026-11-30 · this week (midweek Tue–Thu) · national · The Piston Club, Caffeine & Machine (Hill/Bowl/Hut), Mathewsons, Re:Fuel, Ace Cafe, Silverstone Museum, Haynes · cover green · Metricool 448338309 (was a missed draft; published 19:50 30 Nov)
 - 2026-12-02 · add your event (Wednesday rotation; venue spotlight on Re:Fuel dropped, organiser site unreachable) · national · n/a · cover green · Metricool 449799274 (scheduled 12:00 2 Dec)
 - 2026-12-04 · big ones this weekend · national · Donington Park, Anglia Car Auctions, Kempton Park (classic bike show), Great British Car Journey · cover yellow · Metricool 453141215 (scheduled 09:00 4 Dec)
+- 2026-12-07 · this week (midweek Tue–Thu) · national (London, Yorkshire, Monmouth/Welsh border) · Ace Cafe London, The Motorist, Ross & District Motor Sports (Night Nav) · cover green (photo) · Metricool 456651248 (scheduled 08:00 7 Dec)
