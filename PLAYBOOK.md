@@ -54,7 +54,7 @@ Captions and comments should read like a car person typed them on their phone, n
 - **Exclamation marks are rare.** At most one per caption, and at most one comment in a batch.
 - **Vary the shape.** Not every comment is compliment + emoji + question. Some are four words. Only ask a question if we'd actually want the answer.
 - **No dashes as punctuation** (no em dash, no spaced en dash). Use a full stop or a comma.
-- **No hype words or brochure phrases.** Banned: whether you're, what a way to, the perfect, unmissable, don't miss, epic, iconic, stunning, magical, incredible, amazing, absolutely, proper craftsmanship, a must, look no further, elevate, vibes, petrolheads unite, gearheads, something for everyone, buckle up, rev up, get ready, you won't want to miss, the ultimate, a feast for the eyes, a real treat, sounds like a blast, hope it's a busy one, Is there a favourite...?, Who's going?
+- **No hype words or brochure phrases.** Banned: whether you're, what a way to, the perfect, unmissable, don't miss, epic, iconic, stunning, magical, incredible, amazing, absolutely, proper craftsmanship, a must, look no further, elevate, vibes, petrolheads unite, gearheads, something for everyone, buckle up, rev up, get ready, you won't want to miss, the ultimate, a feast for the eyes, a real treat, sounds like a blast, hope it's a busy one, Is there a favourite...?, Who's going?, What a...!, Love this!, Such a great..., Can't wait to see..., Looks amazing, Great to see..., Keep up the great work, Bravo
 - **No threes for the sake of it** ("cars, coffee and community"). Lists are for real lists of events.
 - **Before you finish, read it out loud.** If it sounds like an advert or a greetings card, cut it down.
 
