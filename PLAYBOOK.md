@@ -30,6 +30,8 @@ Each run is made the evening before so it picks up events added during the week.
 
 **Spares (ready-made posts in `spares/`):** if none of the rotation options has strong, confirmed material this week (e.g. no interesting auctions, nothing new to spotlight), use a spare instead. Each folder in `spares/` has the slides, a story image and a README with the caption and a check to do first. Use the slides as they are (copy them to the dated folder), do the README's check, and in `posts-log.md` log it with type "spare: <name>". Then move its folder to `spares/used/` so it isn't used twice. Never use a spare whose check fails. Only one spare at a time; prefer real rotation content when there is some.
 
+**Repeat bank (`wednesday-bank.md`):** if there's no strong rotation material and no spare left, repeat an evergreen post from `wednesday-bank.md` whose gap has passed. It says which old slides can be reused, which must be rebuilt with today's numbers, and the check to do first. Log it as type "repeat: <name>" and update its "Last out" date. It also holds future posts waiting on a feature launch (e.g. the members' calendar): don't use those until Sam says the feature is live.
+
 ## House rules (Sam's, non-negotiable)
 
 - Write as **we/us**, never I/me.
