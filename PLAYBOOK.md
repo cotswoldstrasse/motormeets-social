@@ -4,13 +4,14 @@ How the weekly @motormeetsuk posts are made. Every scheduled run starts fresh: r
 
 The site is https://motormeets.co.uk, a UK car events listing site. The owner is Sam. **Schedule every post to go live automatically at its slot (`"draft": false`).** Sam asked for this on 30 Nov 2026, after a draft was missed and never went out. He can still check or change a post in Metricool before it goes live.
 
-## The weekly rhythm (3 posts a week, Metricool allows 20 a month)
+## The weekly rhythm (3 posts a week plus 1 a month, Metricool allows 20 a month)
 
 | Run (Europe/London) | Post goes out | Post |
 |---|---|---|
 | Sunday evening | Monday 08:00 | **This week**: midweek meets, Tue–Thu |
 | Tuesday evening | Wednesday 12:00 | **The different one**, rotating (see below) |
 | Thursday evening | Friday 09:00 | **Big ones this weekend**, Sat–Sun |
+| 27th of the month, evening | 28th 12:00 | **Auctions next month**: monthly round-up (added 9 Dec 2026) |
 
 This file is the only place the rules live. Each scheduled task just says which slot to make and points here, so to change how posts are made, change this file.
 
@@ -18,6 +19,13 @@ This file is the only place the rules live. Each scheduled task just says which 
 - **Monday 08:00, "This week"** (run Sunday evening): the best midweek car events from Tuesday to Thursday, across the UK (or one strong region if it's quiet; rotate regions). Bike nights, club nights, track evenings, themed meets, auctions: varied and genuinely useful. A single slide or a short carousel (cover + up to 3 event slides + end slide). Story link sticker: https://motormeets.co.uk
 - **Wednesday 12:00, "The different one"** (run Tuesday evening): pick from the rotation below. For auctions, check each auction house's own website for sale dates and standout lots with estimates (no lot photos). 3–6 slides, ending with the yellow end slide. In the message to Sam, say why you picked it. Story link sticker: https://motormeets.co.uk
 - **Friday 09:00, "Big ones this weekend"** (run Thursday evening): Saturday and Sunday, like the 27 Nov post in `posts-log.md`. A cover listing 4 headline events with photo or icon tiles, then one slide per big event (or a combined slide for related events), then the yellow end slide. 4–6 slides. Pick the most exciting, varied events across the UK (racing, rallies, auctions, big shows, big meets). Story link sticker: https://motormeets.co.uk/?view=results&when=weekend
+- **28th 12:00, "Auctions next month"** (run on the 27th, evening; Sam asked for this on 9 Dec 2026): every UK car auction in the following calendar month, in date order.
+  - **Where to find them.** Our site's auction tag is thin (December 2026 had just 1 published auction for January, and that was plant machinery), so don't rely on it. Start with published events tagged `auction` (`carevents_event_tags` slug `auction`, id 25), then go through the auction houses' own websites: auction-house sources in `carevents_sources`, the auction handles in "Known-good Instagram handles", and the well-known UK classic and collector car houses (e.g. Anglia Car Auctions, Hampson, Historics, Mathewsons, H&H, Iconic, Bonhams|Cars, Brightwells, Silverstone Auctions, Charterhouse, SWVA, Morris Leslie, Car & Classic live sales). **Every date, venue and format is checked on the house's own website**. Leave out anything that isn't published there.
+  - **Cars only.** Skip plant, commercial, groundcare and machinery sales, automobilia-only sales, and online-only listing sites with no sale date. Timed online sales by a real auction house are fine: say "online" and give the closing date.
+  - **What goes in.** Aim for 5 to 10 sales. Cover: "Auctions in <Month>" with the list of dates and houses. Then one slide per week (or per 2–3 sales): date, house, venue (or "online"), and one standout lot with its published estimate where the catalogue is out. Never use lot photos (house rules): use icon tiles. Finish with the yellow end slide. 3–6 slides.
+  - **Writing.** Follow "How we write", but Sam likes a few emoji and a medium-length caption here. One in the hook and the odd one in the list are fine, just not on every line. Caption: a short hook, one line per sale (date, house @handle, where, one detail), "All on motormeets.co.uk (link in bio)", 5 hashtags. Story link sticker: https://motormeets.co.uk
+  - If fewer than 3 car auctions can be confirmed, don't post. Tell Sam what you found instead. In the message to Sam, list any auction house you found that isn't a source yet, so it can be added with `/add-source`.
+  - The Wednesday "Under the hammer" slot shouldn't repeat this in the same week. If the round-up went out in the last 7 days, pick the next rotation option.
 
 Each run is made the evening before so it picks up events added during the week. Don't make posts ahead of their slot.
 
