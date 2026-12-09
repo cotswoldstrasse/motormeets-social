@@ -44,6 +44,23 @@ Each run is made the evening before so it picks up events added during the week.
 
 **Story images (1080×1920):** never print the web address on a story. It can't be tapped; Sam adds a real link sticker instead. End the story with a short call to action and a down arrow (e.g. "FIND ONE NEAR YOU ↓"), then leave the **bottom ~500px completely empty** so there's room for the link sticker and a row of @mention stickers. Feed slides keep "motormeets.co.uk" (captions say "link in bio").
 
+## How we write (Sam, 9 Dec 2026: "they do feel a bit AI-like")
+
+Captions and comments should read like a car person typed them on their phone, not like a brand. Plain, casual, British. Say the thing and stop.
+
+- **Short and plain.** Ordinary words. Say it once. No build-up, no summing up.
+- **Don't echo the post back.** Don't repeat what their caption already says ("A free mince pie and a trophy for the most modified car..."). Add something: an opinion, a car we'd like to see, a bit of knowledge.
+- **Emoji are rare.** None on most lines. At most one in a caption hook, and no emoji at the start of every list line. Comments: at most one, and leave it off at least half of them.
+- **Exclamation marks are rare.** At most one per caption, and at most one comment in a batch.
+- **Vary the shape.** Not every comment is compliment + emoji + question. Some are four words. Only ask a question if we'd actually want the answer.
+- **No dashes as punctuation** (no em dash, no spaced en dash). Use a full stop or a comma.
+- **No hype words or brochure phrases.** Banned: whether you're, what a way to, the perfect, unmissable, don't miss, epic, iconic, stunning, magical, incredible, amazing, absolutely, proper craftsmanship, a must, look no further, elevate, vibes, petrolheads unite, gearheads, something for everyone, buckle up, rev up, get ready, you won't want to miss, the ultimate, a feast for the eyes, a real treat, sounds like a blast, hope it's a busy one, Is there a favourite...?, Who's going?
+- **No threes for the sake of it** ("cars, coffee and community"). Lists are for real lists of events.
+- **Before you finish, read it out loud.** If it sounds like an advert or a greetings card, cut it down.
+
+Good: "Hoping someone brings an SM. Or a Visa, we're not fussy." / "Lavant catches everyone out. Good tip from Jack." / "Mince pies and a trophy, can't argue with that. Good luck with the new unit @fifty9_performance"
+Not like this: "Clever, quirky and occasionally questionable is the best kind of French 😄 Hoping a Citroën SM or two turns up tomorrow!"
+
 ## Tools you'll use
 
 - **Supabase** (project `bmvsmdlexucbasfgabyn`) via the Supabase MCP `execute_sql`: event data.
@@ -115,7 +132,7 @@ git -C /home/claude/motormeets-social push origin main
 **Tag placement:** tags show as bubbles when tapped, so keep them off the text. Put them along the very bottom strip of the slide (y 0.97–0.98), spread across x 0.15–0.85. Tag the venue/organiser on the slide about their event, and all of them on the cover. Max ~5 per slide.
 **Always `"draft": false`** so it goes live automatically. The slot must be in the future: if it has already passed, use the next slot, or 10 minutes from now for a time-sensitive post.
 
-Caption pattern: a short hook line, one line per event with emoji, day, name, @venue and one key detail, then a question ("Where are you heading? 👇"), then "Every event is on motormeets.co.uk (link in bio)", then 5 hashtags.
+Caption pattern (follow "How we write" above): a short plain hook line, one line per event (day, name, @venue and one key detail; no emoji at the start of each line), a closing line or a real question if there is one worth asking, then "All on motormeets.co.uk (link in bio)", then 5 hashtags.
 
 ### 8. Log it and report
 Append a line to `posts-log.md` (date, post type, region/topic, venues featured, **cover colour**, Metricool post id) and push.
