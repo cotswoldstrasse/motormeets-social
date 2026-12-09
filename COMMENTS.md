@@ -9,8 +9,8 @@ Sam wants a few posts from venues/organisers to comment on as @motormeetsuk. **Y
 - Aim for 5 picks across different venues/regions. Don't use Oxford/Oxfordshire venues more than once a week.
 
 ## Writing the comments
-- **Follow "How we write" in PLAYBOOK.md** (Sam found the 9 Dec batch "a bit AI-like"). Voice: Motor Meets, "we/us", casual, like a car person on their phone. Usually one sentence, sometimes just a few words.
-- Emoji: at most one, and none on at least half the batch. At most one exclamation mark in the whole batch.
+- **Follow "How we write" in PLAYBOOK.md** (Sam found the 9 Dec batch "a bit AI-like"). Voice: Motor Meets, "we/us", casual, like a car person on their phone. Medium length: usually two short sentences.
+- Emoji welcome: one or two per comment where they fit, not stacked. At most one exclamation mark per comment.
 - Don't repeat their caption back to them, and don't give every comment the same shape (compliment, emoji, question).
 - Before writing, read the last 15 comments in `comments-log.md` and don't reuse their openings or phrases.
 - No compliments to "the team" and no sign-offs.
