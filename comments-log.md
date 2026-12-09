@@ -1,6 +1,6 @@
 # Comments log
 
-Date · handle · post URL
+Date · handle · post URL · comment (comment text logged from 9 Dec 2026)
 
 - 2026-11-28 · themotoristhub · https://www.instagram.com/themotoristhub/p/DgSh2J0DNcp/
 - 2026-11-28 · gbcarjourney · https://www.instagram.com/gbcarjourney/p/DgSi6UetD3f/
