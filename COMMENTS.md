@@ -9,7 +9,12 @@ Sam wants a few posts from venues/organisers to comment on as @motormeetsuk. **Y
 - Aim for 5 picks across different venues/regions. Don't use Oxford/Oxfordshire venues more than once a week.
 
 ## Writing the comments
-- Voice: Motor Meets, "we/us", friendly, short (1–2 sentences), one or two emoji max.
+- **Follow "How we write" in PLAYBOOK.md** (Sam found the 9 Dec batch "a bit AI-like"). Voice: Motor Meets, "we/us", casual, like a car person on their phone. Usually one sentence, sometimes just a few words.
+- Emoji: at most one, and none on at least half the batch. At most one exclamation mark in the whole batch.
+- Don't repeat their caption back to them, and don't give every comment the same shape (compliment, emoji, question).
+- Before writing, read the last 15 comments in `comments-log.md` and don't reuse their openings or phrases.
+- No compliments to "the team" and no sign-offs.
+- The right tone, for example: "That Cosworth 😍" · "Proper turnout for a cold one" · "Mint. Which year is the Healey?"
 - React to something specific in the post (a car, the weather, a guest, the food), or ask a genuine question.
 - Only facts from the post or our database. No made-up claims.
 - At most ONE comment per batch mentions Motor Meets / motormeets.co.uk, and only where it fits naturally (e.g. "your Sunday meets are on Motor Meets").
@@ -18,4 +23,4 @@ Sam wants a few posts from venues/organisers to comment on as @motormeetsuk. **Y
 ## Output for Sam
 Numbered list. For each: venue + one-line what the post is about + date, the post link, the comment in a quote block ready to copy. End with: "Like each post too, and reply to anyone who answers."
 
-Append each pick to `comments-log.md` (date · handle · post URL) and push.
+Append each pick to `comments-log.md` (date · handle · post URL · the comment text) and push.
