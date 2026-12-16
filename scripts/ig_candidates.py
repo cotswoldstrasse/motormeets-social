@@ -58,14 +58,16 @@ def venues_with_events():
     if data is None:
         # Same public route the site's own app.js uses as its fallback (URL + publishable key read from app.js).
         try:
+            step = 'app.js'
             js = urllib.request.urlopen(urllib.request.Request(f'{SITE}/app.js', headers=UA), timeout=60).read().decode()
+            step = 'site-data function'
             sb_url = re.search(r'const SB_URL = "([^"]+)"', js).group(1)
             sb_key = re.search(r'const SB_KEY = "([^"]+)"', js).group(1)
             req = urllib.request.Request(f'{sb_url}/functions/v1/site-data',
                                          headers={**UA, 'apikey': sb_key, 'Authorization': f'Bearer {sb_key}'})
             data = json.loads(urllib.request.urlopen(req, timeout=120).read())
         except Exception as e:  # the known-good list still works without it
-            print(f'site data not read: {e}', file=sys.stderr)
+            print(f'site data not read at {step}: {e}', file=sys.stderr)
             return [], {}
     today = datetime.date.today().isoformat()
     end = (datetime.date.today() + datetime.timedelta(days=DAYS_AHEAD)).isoformat()
@@ -142,7 +144,16 @@ def find_ig_user():
     print(f'Using Instagram account id {ig_user} (@{mm[0][1]}). Set IG_USER_ID to this.', file=sys.stderr)
 
 
+def show_permissions():
+    try:
+        perms = graph_get('me/permissions', {}).get('data', [])
+        print('Token permissions:', sorted(p['permission'] for p in perms if p.get('status') == 'granted'), file=sys.stderr)
+    except Exception as e:
+        print(f'Could not read token permissions: {e}', file=sys.stderr)
+
+
 find_ig_user()
+show_permissions()
 good = known_good()
 upcoming, venue_names = venues_with_events()
 handles = list(dict.fromkeys(good + upcoming))[:MAX_HANDLES]
