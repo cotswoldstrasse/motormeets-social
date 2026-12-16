@@ -49,12 +49,24 @@ def known_good():
 
 def venues_with_events():
     """Venue handles with published events in the next DAYS_AHEAD days, busiest first."""
+    data = None
     try:
         req = urllib.request.Request(f'{SITE}/data/site-data.json', headers=UA)
         data = json.loads(urllib.request.urlopen(req, timeout=60).read())
-    except Exception as e:  # the known-good list still works without it
-        print(f'site data not read: {e}', file=sys.stderr)
-        return [], {}
+    except Exception as e:
+        print(f'site data file not read ({e}); trying the site-data function', file=sys.stderr)
+    if data is None:
+        # Same public route the site's own app.js uses as its fallback (URL + publishable key read from app.js).
+        try:
+            js = urllib.request.urlopen(urllib.request.Request(f'{SITE}/app.js', headers=UA), timeout=60).read().decode()
+            sb_url = re.search(r'const SB_URL = "([^"]+)"', js).group(1)
+            sb_key = re.search(r'const SB_KEY = "([^"]+)"', js).group(1)
+            req = urllib.request.Request(f'{sb_url}/functions/v1/site-data',
+                                         headers={**UA, 'apikey': sb_key, 'Authorization': f'Bearer {sb_key}'})
+            data = json.loads(urllib.request.urlopen(req, timeout=120).read())
+        except Exception as e:  # the known-good list still works without it
+            print(f'site data not read: {e}', file=sys.stderr)
+            return [], {}
     today = datetime.date.today().isoformat()
     end = (datetime.date.today() + datetime.timedelta(days=DAYS_AHEAD)).isoformat()
     venues = {v['id']: v for v in data.get('venues', [])}
@@ -96,6 +108,41 @@ def discover(handle):
     return None, 'rate limited'
 
 
+def graph_get(path, params):
+    q = urllib.parse.urlencode({**params, 'access_token': token})
+    return json.loads(urllib.request.urlopen(urllib.request.Request(f'{GRAPH}/{path}?{q}', headers=UA), timeout=30).read())
+
+
+def find_ig_user():
+    """The id must be the Instagram business account's id (1784...), not a Facebook Page or user id.
+    If the given one doesn't work, look it up from the Pages the token can see."""
+    global ig_user
+    try:
+        graph_get(ig_user, {'fields': 'business_discovery.username(instagram){username}'})
+        return
+    except urllib.error.HTTPError as e:
+        print(f'IG_USER_ID {ig_user} did not work (HTTP {e.code}); looking up the Instagram account id', file=sys.stderr)
+    found = []
+    try:
+        for page in graph_get('me/accounts', {'fields': 'name,instagram_business_account{id,username}'}).get('data', []):
+            iba = page.get('instagram_business_account')
+            if iba:
+                found.append((page.get('name'), iba.get('username'), iba['id']))
+    except urllib.error.HTTPError as e:
+        try:
+            msg = json.loads(e.read()).get('error', {}).get('message')
+        except Exception:
+            msg = ''
+        sys.exit(f'Could not list the Pages for this token (HTTP {e.code}: {msg}). Check its permissions.')
+    print('Instagram accounts this token can see:', found, file=sys.stderr)
+    mm = [f for f in found if (f[1] or '').lower() == 'motormeetsuk'] or found
+    if not mm:
+        sys.exit('The token sees no Facebook Page with a linked Instagram business account.')
+    ig_user = mm[0][2]
+    print(f'Using Instagram account id {ig_user} (@{mm[0][1]}). Set IG_USER_ID to this.', file=sys.stderr)
+
+
+find_ig_user()
 good = known_good()
 upcoming, venue_names = venues_with_events()
 handles = list(dict.fromkeys(good + upcoming))[:MAX_HANDLES]
