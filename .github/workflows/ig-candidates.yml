@@ -7,6 +7,11 @@ name: Instagram comment candidates
 run-name: ${{ github.workflow }}
 on:
   workflow_dispatch:
+    inputs:
+      handles:
+        description: "Extra Instagram handles, comma-separated (venues with events in the next 7 days)"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -25,6 +30,7 @@ jobs:
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          EXTRA_HANDLES: ${{ inputs.handles }}
         run: python3 scripts/ig_candidates.py
       - name: Show the result (test runs from a branch)
         if: github.ref != 'refs/heads/main'
