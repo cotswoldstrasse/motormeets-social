@@ -1,0 +1,91 @@
+{
+ "generated_at": "2026-12-16T19:35:40+00:00",
+ "handles_checked": 21,
+ "posts": [],
+ "not_read": [
+  {
+   "handle": "mercedesbenzworld",
+   "why": "(#100) Tried accessing nonexisting field (business_discovery)"
+  },
+  {
+   "handle": "historicsauctions",
+   "why": "(#100) Tried accessing nonexisting field (business_discovery)"
+  },
+  {
+   "handle": "santapodraceway",
+   "why": "(#100) Tried accessing nonexisting field (business_discovery)"
+  },
+  {
+   "handle": "croftcircuit",
+   "why": "(#100) Tried accessing nonexisting field (business_discovery)"
+  },
+  {
+   "handle": "spedeworthmotorsports",
+   "why": "(#100) Tried accessing nonexisting field (business_discovery)"
+  },
+  {
+   "handle": "arlington_stadium",
+   "why": "(#100) Tried accessing nonexisting field (business_discovery)"
+  },
+  {
+   "handle": "caffeineandmachine",
+   "why": "(#100) Tried accessing nonexisting field (business_discovery)"
+  },
+  {
+   "handle": "goodwoodmotorcircuit",
+   "why": "(#100) Tried accessing nonexisting field (business_discovery)"
+  },
+  {
+   "handle": "theaubreyhalls",
+   "why": "(#100) Tried accessing nonexisting field (business_discovery)"
+  },
+  {
+   "handle": "berwickservicestation",
+   "why": "(#100) Tried accessing nonexisting field (business_discovery)"
+  },
+  {
+   "handle": "greatnorthernclassics",
+   "why": "(#100) Tried accessing nonexisting field (business_discovery)"
+  },
+  {
+   "handle": "cadwellpark_msv",
+   "why": "(#100) Tried accessing nonexisting field (business_discovery)"
+  },
+  {
+   "handle": "doningtonpark",
+   "why": "(#100) Tried accessing nonexisting field (business_discovery)"
+  },
+  {
+   "handle": "newarkshowground",
+   "why": "(#100) Tried accessing nonexisting field (business_discovery)"
+  },
+  {
+   "handle": "project.drive",
+   "why": "(#100) Tried accessing nonexisting field (business_discovery)"
+  },
+  {
+   "handle": "mathewsonsclassiccarsltd",
+   "why": "(#100) Tried accessing nonexisting field (business_discovery)"
+  },
+  {
+   "handle": "manorparkclassics",
+   "why": "(#100) Tried accessing nonexisting field (business_discovery)"
+  },
+  {
+   "handle": "angliacarauctions",
+   "why": "(#100) Tried accessing nonexisting field (business_discovery)"
+  },
+  {
+   "handle": "hampsonauctions",
+   "why": "(#100) Tried accessing nonexisting field (business_discovery)"
+  },
+  {
+   "handle": "thepistonclubhq",
+   "why": "(#100) Tried accessing nonexisting field (business_discovery)"
+  },
+  {
+   "handle": "themotoristhub",
+   "why": "(#100) Tried accessing nonexisting field (business_discovery)"
+  }
+ ]
+}
