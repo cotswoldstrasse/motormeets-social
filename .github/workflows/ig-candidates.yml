@@ -1,0 +1,38 @@
+name: Instagram comment candidates
+
+# Gathers recent posts from venues and organisers through Instagram's official API
+# (Business Discovery, read-only) into comments/candidates.json on main. The comment-picks
+# scheduled task starts this run itself, waits for it, then writes the comments from the
+# file, so it no longer needs a browser on Sam's PC. Never likes, comments or follows.
+run-name: ${{ github.workflow }}
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ig-candidates
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Read recent posts
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python3 scripts/ig_candidates.py
+      - name: Commit candidates to main
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add comments/candidates.json
+          git commit -qm "Comment candidates $(date -u +%FT%H:%MZ)" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          exit 1
