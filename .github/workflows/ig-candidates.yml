@@ -7,6 +7,11 @@ name: Instagram comment candidates
 run-name: ${{ github.workflow }}
 on:
   workflow_dispatch:
+    inputs:
+      handles:
+        description: "Extra Instagram handles, comma-separated (venues with events in the next 7 days)"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -21,14 +26,17 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: main
       - name: Read recent posts
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          EXTRA_HANDLES: ${{ inputs.handles }}
         run: python3 scripts/ig_candidates.py
+      - name: Show the result (test runs from a branch)
+        if: github.ref != 'refs/heads/main'
+        run: python3 -c "import json;d=json.load(open('comments/candidates.json'));[print(p['posted'],p['handle'],p['url'],p['caption'][:80].replace(chr(10),' ')) for p in d['posts'][:40]];print(d['not_read'][:40])"
       - name: Commit candidates to main
+        if: github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"

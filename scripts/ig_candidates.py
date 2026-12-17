@@ -7,8 +7,9 @@ Read-only: it never likes, comments or follows.
 
 Handles come from:
   1. "Known-good Instagram handles" in PLAYBOOK.md
-  2. venues on motormeets.co.uk (public /data/site-data.json) with published events in
-     the next DAYS_AHEAD days and an instagram_url
+  2. EXTRA_HANDLES (workflow input): the task passes venues with published events in the
+     next 7 days, from Supabase. (The site's data file and function are closed to other
+     sites on purpose, so this script doesn't read them.)
 
 Needs secrets IG_USER_ID (the @motormeetsuk Instagram account id) and IG_TOKEN.
 Output: comments/candidates.json (posts from the last MAX_AGE_HOURS, newest first, plus
@@ -16,9 +17,7 @@ the handles that couldn't be read and why).
 """
 import datetime, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 
-SITE = 'https://motormeets.co.uk'
 GRAPH = 'https://graph.facebook.com/' + os.environ.get('GRAPH_VERSION', 'v25.0')
-DAYS_AHEAD = int(os.environ.get('DAYS_AHEAD', '7'))
 MAX_AGE_HOURS = int(os.environ.get('MAX_AGE_HOURS', '72'))
 MAX_HANDLES = int(os.environ.get('MAX_HANDLES', '120'))  # API allows ~200 calls/hour
 UA = {'User-Agent': 'motormeets-social-comments/1.0 (+https://github.com/cotswoldstrasse/motormeets-social)'}
@@ -47,27 +46,15 @@ def known_good():
     return out
 
 
-def venues_with_events():
-    """Venue handles with published events in the next DAYS_AHEAD days, busiest first."""
-    try:
-        req = urllib.request.Request(f'{SITE}/data/site-data.json', headers=UA)
-        data = json.loads(urllib.request.urlopen(req, timeout=60).read())
-    except Exception as e:  # the known-good list still works without it
-        print(f'site data not read: {e}', file=sys.stderr)
-        return [], {}
-    today = datetime.date.today().isoformat()
-    end = (datetime.date.today() + datetime.timedelta(days=DAYS_AHEAD)).isoformat()
-    venues = {v['id']: v for v in data.get('venues', [])}
-    counts, names = {}, {}
-    for e in data.get('events', []):
-        last = e.get('end_date') or e.get('start_date') or ''
-        if e.get('start_date', '') <= end and last >= today and e.get('venue_id') in venues:
-            v = venues[e['venue_id']]
-            h = handle_from_url(v.get('instagram_url'))
-            if h:
-                counts[h] = counts.get(h, 0) + 1
-                names[h] = v.get('name')
-    return sorted(counts, key=lambda h: -counts[h]), names
+def extra_handles():
+    """Venue/organiser handles passed in by the comment-picks task (EXTRA_HANDLES, comma-separated),
+    e.g. venues with published events in the next 7 days, which it reads from Supabase."""
+    out = []
+    for part in os.environ.get('EXTRA_HANDLES', '').split(','):
+        h = handle_from_url(part) if 'instagram.com' in part else part.strip().lstrip('@').lower()
+        if HANDLE_RE.match(h):
+            out.append(h)
+    return out
 
 
 def discover(handle):
@@ -96,8 +83,58 @@ def discover(handle):
     return None, 'rate limited'
 
 
+def graph_get(path, params):
+    q = urllib.parse.urlencode({**params, 'access_token': token})
+    return json.loads(urllib.request.urlopen(urllib.request.Request(f'{GRAPH}/{path}?{q}', headers=UA), timeout=30).read())
+
+
+def find_ig_user():
+    """The id must be the Instagram business account's id (1784...), not a Facebook Page or user id.
+    If the given one doesn't work, look it up from the Pages the token can see."""
+    global ig_user
+    try:
+        graph_get(ig_user, {'fields': 'business_discovery.username(instagram){username}'})
+        return
+    except urllib.error.HTTPError as e:
+        print(f'IG_USER_ID {ig_user} did not work (HTTP {e.code}); looking up the Instagram account id', file=sys.stderr)
+    found = []
+    try:
+        for page in graph_get('me/accounts', {'fields': 'name,instagram_business_account{id,username}'}).get('data', []):
+            iba = page.get('instagram_business_account')
+            if iba:
+                found.append((page.get('name'), iba.get('username'), iba['id']))
+    except urllib.error.HTTPError as e:
+        try:
+            msg = json.loads(e.read()).get('error', {}).get('message')
+        except Exception:
+            msg = ''
+        sys.exit(f'Could not list the Pages for this token (HTTP {e.code}: {msg}). Check its permissions.')
+    print('Instagram accounts this token can see:', found, file=sys.stderr)
+    mm = [f for f in found if (f[1] or '').lower() == 'motormeetsuk'] or found
+    if not mm:
+        sys.exit('The token sees no Facebook Page with a linked Instagram business account.')
+    ig_user = mm[0][2]
+    print(f'Using Instagram account id {ig_user} (@{mm[0][1]}). Set IG_USER_ID to this.', file=sys.stderr)
+
+
+def show_permissions():
+    try:
+        perms = graph_get('me/permissions', {}).get('data', [])
+        info = graph_get('debug_token', {'input_token': token}).get('data', {})
+        exp = info.get('expires_at') or 0
+        print('Token expires:', 'never' if exp == 0 else datetime.datetime.fromtimestamp(exp, datetime.timezone.utc).isoformat(), file=sys.stderr)
+    except Exception as e:
+        print(f'Could not read token expiry: {e}', file=sys.stderr)
+    try:
+        print('Token permissions:', sorted(p['permission'] for p in perms if p.get('status') == 'granted'), file=sys.stderr)
+    except Exception as e:
+        print(f'Could not read token permissions: {e}', file=sys.stderr)
+
+
+find_ig_user()
+show_permissions()
 good = known_good()
-upcoming, venue_names = venues_with_events()
+upcoming = extra_handles()
 handles = list(dict.fromkeys(good + upcoming))[:MAX_HANDLES]
 since = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=MAX_AGE_HOURS)
 
@@ -115,9 +152,8 @@ for h in handles:
         posts.append({
             'handle': bd.get('username', h),
             'name': bd.get('name'),
-            'venue': venue_names.get(h),
             'followers': bd.get('followers_count'),
-            'has_events_next_7_days': h in venue_names,
+            'from_task_list': h in upcoming,
             'url': m.get('permalink'),
             'posted': m['timestamp'],
             'type': m.get('media_type'),
