@@ -18,6 +18,8 @@ Sam wants a few posts from venues/organisers to comment on as @motormeetsuk. **Y
 - The right tone, for example: "That Cosworth 😍" · "Proper turnout for a cold one" · "Mint. Which year is the Healey?"
 - React to something specific in the post (a car, the weather, a guest, the food), or ask a genuine question.
 - Only facts from the post or our database. No made-up claims.
+- Never pretend to know something Sam wouldn't (Sam, 18 Dec 2026: "how would I know that car?!"). No "had no idea X lived with you", no inside knowledge of a venue, car or person beyond what the post shows.
+- No generic filler that fits any post (Sam, 18 Dec: "3 is poor"): "hope it stays dry", "lovely shot", "great turnout". If there's nothing specific to say, pick a different post.
 - At most ONE comment per batch mentions Motor Meets / motormeets.co.uk, and only where it fits naturally (e.g. "your Sunday meets are on Motor Meets").
 - If we've featured that venue in a post recently (see posts-log.md), it's fine to say so.
 
