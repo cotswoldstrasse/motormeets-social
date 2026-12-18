@@ -31,7 +31,7 @@ Each run is made the evening before so it picks up events added during the week.
 
 **Wednesday rotation:** check `posts-log.md` and pick the next one that wasn't done in the last 3 Wednesdays:
 1. **Under the hammer**: classic car auctions in the next 2–3 weeks, the 3–4 most interesting lots with estimates (aim for one a month).
-2. **Venue spotlight**: one venue with lots of regular events and its weekly line-up. Prefer venues not featured before.
+2. **Venue spotlight**: one venue with lots of regular events and its weekly line-up. Prefer venues not featured before. Only spotlight a venue with a confirmed Instagram handle, and prefer one that posts often (see `comments/candidates.json`): it's the post a venue is most likely to share. When the last 3 Wednesdays didn't include one, pick it ahead of the explainer and "coming up" options.
 3. **Explainer**: e.g. "What's a hill climb?", "Your first track day", "Autotests explained", with 3–5 real upcoming dates of that event type.
 4. **Coming up this month**: the biggest shows and events in the next 4 weeks across the UK.
 5. **Add your event**: for organisers. Send a link at motormeets.co.uk/submit and we'll pick up the details; every event is checked by a person before it goes live.
@@ -39,6 +39,13 @@ Each run is made the evening before so it picks up events added during the week.
 **Spares (ready-made posts in `spares/`):** if none of the rotation options has strong, confirmed material this week (e.g. no interesting auctions, nothing new to spotlight), use a spare instead. Each folder in `spares/` has the slides, a story image and a README with the caption and a check to do first. Use the slides as they are (copy them to the dated folder), do the README's check, and in `posts-log.md` log it with type "spare: <name>". Then move its folder to `spares/used/` so it isn't used twice. Never use a spare whose check fails. Only one spare at a time; prefer real rotation content when there is some.
 
 **Repeat bank (`wednesday-bank.md`):** if there's no strong rotation material and no spare left, repeat an evergreen post from `wednesday-bank.md` whose gap has passed. It says which old slides can be reused, which must be rebuilt with today's numbers, and the check to do first. Log it as type "repeat: <name>" and update its "Last out" date. It also holds future posts waiting on a feature launch (e.g. the members' calendar): don't use those until Sam says the feature is live.
+
+## Tagging to grow (Sam, 18 Dec 2026: "focus on insta posts where we can tag people, they may re-tag or follow")
+Every account we tag gets a notification, and venues and organisers often reshare posts about themselves to their own followers. So:
+- **Taggable first.** When two events are about as good, pick the one whose venue or organiser has an Instagram handle (`carevents_venues.instagram_url`, or `carevents_sources.instagram_url` for the event's `source_id`). Aim for every event slide in the Friday post to carry a tag. A real headline with no handle can still go in.
+- **One collab invite per post.** Put the lead event's account in `instagramData.collaborators` (one username, a confirmed handle only, preferring an active account with a decent following). If they accept, the post shows on their grid too. In the message to Sam, say who was invited.
+- **Story mentions.** In "Your steps", after the link sticker, tell Sam to add an **@mention** sticker for each tagged account (sticker icon → **Mention** → type the handle). A mention lets them reshare our story in one tap. List the handles in the message so he can copy them.
+- **Keep score.** When Sam says an account shared or followed, note it in `posts-log.md` on that post's line (`shared: @handle`). Favour accounts that share when choosing between similar events.
 
 ## House rules (Sam's, non-negotiable)
 
@@ -145,7 +152,7 @@ git -C /home/claude/motormeets-social push origin main
 Caption pattern (follow "How we write" above): a short plain hook line, one line per event (emoji, day, name, @venue and one key detail), a closing line or a real question if there is one worth asking, then "All on motormeets.co.uk (link in bio)", then 5 hashtags.
 
 ### 8. Log it and report
-Append a line to `posts-log.md` (date, post type, region/topic, venues featured, **cover colour**, Metricool post id) and push.
+Append a line to `posts-log.md` (date, post type, region/topic, venues featured, **cover colour**, collab invite sent to, Metricool post id) and push.
 Then finish with a short message for Sam. **Sam is new to Instagram and wants step-by-step instructions on every post, with anything different from usual pointed out clearly.** The message has:
 - what the post is and when it's set to go out
 - the Metricool link from the response (`plannerUrl`)
@@ -153,7 +160,7 @@ Then finish with a short message for Sam. **Sam is new to Instagram and wants st
 - **"⚠️ Different this time:"** a line at the top for anything that isn't the normal routine (a story image to post by hand, a link sticker, a highlight to save to, a spare being used, a tag that couldn't be added). If nothing is different, say "Normal routine".
 - **"Your steps"**, numbered, phone-level detail. The normal routine is:
   1. Nothing to approve: it's scheduled and will go out on its own. Optional: open it in Metricool (link above) to check the slides and caption, and edit it there before it goes out if anything's wrong.
-  2. When it's posted, open it in Instagram, tap the paper plane → **Add to story** → sticker icon → **Link** → paste the story link for this slot (see "What each run makes"; write the actual link out in the message) → **Your story**.
+  2. When it's posted, open it in Instagram, tap the paper plane → **Add to story** → sticker icon → **Link** → paste the story link for this slot (see "What each run makes"; write the actual link out in the message) → sticker icon → **Mention** → add each tagged account (list the @handles in the message) → **Your story**.
   3. Optional: tap **Highlight** on that story and add it to **This weekend** (weekend posts only).
   If there's a story image (announcements/spares), replace step 3 with: save the story image to your phone → Instagram **+** → **Story** → pick the image → sticker icon → **Link** → paste https://motormeets.co.uk → drag it into the gap under the arrow → **Your story** → then **Highlight** → the highlight named in the README.
 
