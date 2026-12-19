@@ -36,3 +36,8 @@ Date · handle · post URL · comment
 - 2026-12-18 · lakelandmotor · https://www.instagram.com/p/DhAcl8HD_a0/ · "Free to look round even if you're not in the club, that's how it should be 👍 Is Café Ambio doing bacon rolls?" (rewritten after Sam: first one was bland)
 - 2026-12-18 · gbcarjourney · https://www.instagram.com/p/DhDWBlHtqN6/ · "Didn't expect a Vera post from a car museum 😄 Kids going free makes it an easy one for the holidays." (rewritten after Sam: first one implied we knew the car)
 - 2026-12-18 · fuel_road_house · https://www.instagram.com/p/DhA8GVTjWfn/ · "A Valhalla at a lunch club is quite the way to turn up 😍 Happy birthday to @ahsupercarphotography."
+- 2026-12-19 · themotoristhub · https://www.instagram.com/p/DhIwvrnnBG8/ · "Turning out in force with salt on the roads takes commitment 😅 Seven meets in seven days next week is a lot of coffee."
+- 2026-12-19 · greatnorthernclassics · https://www.instagram.com/reel/DhI2ZqFxxBr/ · "Gassers in a hall at Christmas is a new one on us 🎄 Free entry helps after the big day too."
+- 2026-12-19 · cotswold_barn · https://www.instagram.com/p/DhIbZBioVF7/ · "Hoping someone turns up with a Christmas tree strapped to the roof rack tomorrow 🎄"
+- 2026-12-19 · angliacarauctions · https://www.instagram.com/p/DhGj8B4JH22/ · "205 GTI money has gone wild 📈 Be interesting to see if this one beats the top estimate."
+- 2026-12-19 · haynes_motor_museum · https://www.instagram.com/reel/DhF-ZnghOv1/ · "Sound on was the right call 🔊 Of the three, the Urraco's the one we'd make the trip for."
