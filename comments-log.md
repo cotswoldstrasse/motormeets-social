@@ -46,3 +46,8 @@ Date · handle · post URL · comment
 - 2026-12-21 · goodwoodmotorcircuit · https://www.instagram.com/p/DhLY8xZDXnn/ · "Series IIAs towing Christmas trees round London beats a delivery van any day 🎄"
 - 2026-12-21 · thepistonclubhq · https://www.instagram.com/p/DhJs3PgtA4S/ · "10k is a decent milestone for a pub 🍻 Congrats from all of us at Motor Meets."
 - 2026-12-21 · officialacecafelondon · https://www.instagram.com/p/DhC1tSHzsHM/ · "Anyone turning up at 9am on New Year's Day is braver than us 😄"
+- 2026-12-21 · hellfiremotorvehicleclub · https://www.instagram.com/hellfiremotorvehicleclub/p/DhLZ_iljKYr/ · "Good to hear Haddenham Classics is carrying on with Phil and Dave running it. We put your Coffee & Conrods at the Walled Garden in this week's Motor Meets post 👍"
+- 2026-12-21 · santapodraceway · https://www.instagram.com/santapodraceway/reel/DhNiTyxvqun/ · "Mid sixes on two wheels is mad 🤯 That's the stand we'd head to first at ExCeL."
+- 2026-12-21 · cadwellpark_msv · https://www.instagram.com/cadwellpark_msv/p/DhNUhIJMpZZ/ · "Getting the HM Plant Honda back out was a good call 😍 Never gets old seeing superbikes in the air at Cadwell."
+- 2026-12-21 · manorparkclassics · https://www.instagram.com/manorparkclassics/reel/DhKvLz-u7po/ · "205bhp and wings on a naked bike is a lot of Christmas present 😅 Curious to see what it goes for in February."
+- 2026-12-21 · petercooksbread · https://www.instagram.com/petercooksbread/p/DhNm7RiurUr/ · "Vic's review has sold us on them 🥧 Hope there are a few left for the Morning Meet on the 27th."
