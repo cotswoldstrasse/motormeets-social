@@ -41,3 +41,8 @@ Date · handle · post URL · comment
 - 2026-12-19 · cotswold_barn · https://www.instagram.com/p/DhIbZBioVF7/ · "Hoping someone turns up with a Christmas tree strapped to the roof rack tomorrow 🎄"
 - 2026-12-19 · angliacarauctions · https://www.instagram.com/p/DhGj8B4JH22/ · "205 GTI money has gone wild 📈 Be interesting to see if this one beats the top estimate."
 - 2026-12-19 · haynes_motor_museum · https://www.instagram.com/reel/DhF-ZnghOv1/ · "Sound on was the right call 🔊 Of the three, the Urraco's the one we'd make the trip for."
+- 2026-12-21 · refuelsw · https://www.instagram.com/p/DhN9tzjlIAJ/ · "A whole X7 full of food is some going 👏 £900 from one Sunday morning, well done everyone."
+- 2026-12-21 · mathewsonsclassiccarsltd · https://www.instagram.com/reel/DhNJFdExqss/ · "£15,500 for a Continental GTC is tempting right up until you think about the running costs 😅"
+- 2026-12-21 · goodwoodmotorcircuit · https://www.instagram.com/p/DhLY8xZDXnn/ · "Series IIAs towing Christmas trees round London beats a delivery van any day 🎄"
+- 2026-12-21 · thepistonclubhq · https://www.instagram.com/p/DhJs3PgtA4S/ · "10k is a decent milestone for a pub 🍻 Congrats from all of us at Motor Meets."
+- 2026-12-21 · officialacecafelondon · https://www.instagram.com/p/DhC1tSHzsHM/ · "Anyone turning up at 9am on New Year's Day is braver than us 😄"
