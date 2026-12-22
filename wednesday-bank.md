@@ -17,7 +17,7 @@ Use one when the rotation in `PLAYBOOK.md` has nothing strong and confirmed that
 |---|---|---|---|
 | Add your event | 2 Dec 2026 (also 21 Oct) | 6 weeks | 13 Jan 2027 |
 | Get alerts (email alerts) | 28 Nov 2026 | 8 weeks | 27 Jan 2027 |
-| Who we are (founder carousel) | early Oct 2026 | 3 months | now |
+| Who we are (founder carousel) | 23 Dec 2026 (slides `2026-12-23-who-we-are/`, rebuild slide 3 counts) | 3 months | 24 Mar 2027 |
 | Jam-packed map | 22 Oct 2026 | 3 months | 20 Jan 2027 |
 | Rainy day museums | 28 Nov 2026 | 3 months, wet months only | 3 Mar 2027 (or Feb half-term if it's wet) |
 | Weather forecast | never (spare, still unused) | 3 months after first use | now, via `spares/weather-forecast` |
