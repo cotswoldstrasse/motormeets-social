@@ -56,3 +56,7 @@ Date · handle · post URL · comment
 - 2026-12-23 · manorparkclassics · https://www.instagram.com/p/DhQfIxBDTGx/ · "Whoever's getting that 911 SC for Christmas has had a good year 🎁"
 - 2026-12-23 · santapodraceway · https://www.instagram.com/reel/DhSr5YnR6Lk/ · "A COPO Camaro running sevens is a lot of car 🇺🇸 That one's worth a look on the stand."
 - 2026-12-23 · caffeineandmachine · https://www.instagram.com/p/DhTI0ARgBT4/ · "Bringing the dog on Boxing Day is the best excuse to walk off Christmas dinner 🐕"
+- 2026-12-23 · croftcircuit · https://www.instagram.com/croftcircuit/p/DhQpYhiQ2wO/ · "A season ticket with the BTCC weekend thrown in is a tidy present 🎄 Beats socks."
+- 2026-12-23 · brooklandsmuseum · https://www.instagram.com/brooklandsmuseum/reel/DhSCszeOgfu/ · "Carrying a hand mirror to see what's behind you is so practical 😄 Dorothy Levitt deserves a lot more credit for that one."
+- 2026-12-23 · doningtonpark · https://www.instagram.com/doningtonpark/p/DhSr22rCtzR/ · "Looking at August photos in this weather hurts a bit 😅 That CPRL Mercedes had some weekend."
+- 2026-12-23 · project.drive · https://www.instagram.com/p/DhPycjzxuuc/ · "Peak District roads and a coffee at the end, worth the wait 🏔️ Send us the 2027 dates when you have them and we'll get them on Motor Meets."
