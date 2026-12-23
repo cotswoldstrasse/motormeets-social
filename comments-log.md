@@ -51,3 +51,8 @@ Date · handle · post URL · comment
 - 2026-12-21 · cadwellpark_msv · https://www.instagram.com/cadwellpark_msv/p/DhNUhIJMpZZ/ · "Getting the HM Plant Honda back out was a good call 😍 Never gets old seeing superbikes in the air at Cadwell."
 - 2026-12-21 · manorparkclassics · https://www.instagram.com/manorparkclassics/reel/DhKvLz-u7po/ · "205bhp and wings on a naked bike is a lot of Christmas present 😅 Curious to see what it goes for in February."
 - 2026-12-21 · petercooksbread · https://www.instagram.com/petercooksbread/p/DhNm7RiurUr/ · "Vic's review has sold us on them 🥧 Hope there are a few left for the Morning Meet on the 27th."
+- 2026-12-23 · pembreycircuit · https://www.instagram.com/p/DhPxL3khAeV/ · "Rally on the 28th is a good excuse to get out of the house after Christmas 😄 70 cars is a healthy entry for the last one of the year."
+- 2026-12-23 · historicsauctions · https://www.instagram.com/p/DhQwPeWDgJ3/ · "Hard to argue with an RS200 as the pick of the year. Still one of the oddest looking things to come out of Group B 😄"
+- 2026-12-23 · manorparkclassics · https://www.instagram.com/p/DhQfIxBDTGx/ · "Whoever's getting that 911 SC for Christmas has had a good year 🎁"
+- 2026-12-23 · santapodraceway · https://www.instagram.com/reel/DhSr5YnR6Lk/ · "A COPO Camaro running sevens is a lot of car 🇺🇸 That one's worth a look on the stand."
+- 2026-12-23 · caffeineandmachine · https://www.instagram.com/p/DhTI0ARgBT4/ · "Bringing the dog on Boxing Day is the best excuse to walk off Christmas dinner 🐕"
