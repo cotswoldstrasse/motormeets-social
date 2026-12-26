@@ -65,3 +65,8 @@ Date · handle · post URL · comment
 - 2026-12-26 · ignitionshed · https://www.instagram.com/reel/DhV2cP2htgu/ · "50 plus clubs through the door in one year is going some 👊 Curious what Phase 2 looks like."
 - 2026-12-26 · fuel_road_house · https://www.instagram.com/p/DhVYtl5tYsy/ · "A Lego head on the towbar is brilliant 😄 Hard not to smile stuck behind that in traffic."
 - 2026-12-26 · gccguk · https://www.instagram.com/p/Dha1MhYDj0g/ · "Drive It Day routes are a good way to find roads you'd never think to use 🚗"
+- 2026-12-26 · yarmouthstadium · https://www.instagram.com/p/DhawjGbh0BQ/ · "Glad to have the finale in our weekend post 💥 139 cars on a Sunday night in Christmas week, we'd be staying for the 1600cc World Qualifier."
+- 2026-12-26 · britishmotormuseum · https://www.instagram.com/reel/DhXabzVC_ZG/ · "Open 28th to 30th is handy for anyone with visitors to entertain 👍 A wander round Gaydon beats another film on the sofa."
+- 2026-12-26 · motorsportopia · https://www.instagram.com/p/DhXmjt3xn6D/ · "Have a good break, the sims have earned a rest too 🎮 Any idea yet when the first drift day of 2027 is?"
+- 2026-12-26 · arocoffroad · https://www.instagram.com/p/Dha3UeKgAcF/ · "CCV full already is a good sign for Monday 👍 Hope a few more marshals put their hands up."
+- 2026-12-26 · hampsonauctions · https://www.instagram.com/p/DhWYsT9Oh6B/ · "Keen to see the 2027 calendar when it lands 📅 Any clues on what the new launch is?"
