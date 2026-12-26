@@ -60,3 +60,8 @@ Date · handle · post URL · comment
 - 2026-12-23 · brooklandsmuseum · https://www.instagram.com/brooklandsmuseum/reel/DhSCszeOgfu/ · "Carrying a hand mirror to see what's behind you is so practical 😄 Dorothy Levitt deserves a lot more credit for that one."
 - 2026-12-23 · doningtonpark · https://www.instagram.com/doningtonpark/p/DhSr22rCtzR/ · "Looking at August photos in this weather hurts a bit 😅 That CPRL Mercedes had some weekend."
 - 2026-12-23 · project.drive · https://www.instagram.com/p/DhPycjzxuuc/ · "Peak District roads and a coffee at the end, worth the wait 🏔️ Send us the 2027 dates when you have them and we'll get them on Motor Meets."
+- 2026-12-26 · malloryparkcircuit · https://www.instagram.com/p/DhZ0OrounbO/ · "Had you in our weekend post, glad it went ahead 🙌 Cars and bikes on Boxing Day beats the sofa and the leftovers."
+- 2026-12-26 · brooklandsmuseum · https://www.instagram.com/p/DhZ0dyXpURy/ · "A 250 SWB is a decent reason to be up early on New Year's Day 😍"
+- 2026-12-26 · ignitionshed · https://www.instagram.com/reel/DhV2cP2htgu/ · "50 plus clubs through the door in one year is going some 👊 Curious what Phase 2 looks like."
+- 2026-12-26 · fuel_road_house · https://www.instagram.com/p/DhVYtl5tYsy/ · "A Lego head on the towbar is brilliant 😄 Hard not to smile stuck behind that in traffic."
+- 2026-12-26 · gccguk · https://www.instagram.com/p/Dha1MhYDj0g/ · "Drive It Day routes are a good way to find roads you'd never think to use 🚗"
