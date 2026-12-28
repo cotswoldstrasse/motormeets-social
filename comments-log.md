@@ -75,3 +75,8 @@ Date · handle · post URL · comment
 - 2026-12-28 · themotoristhub · https://www.instagram.com/p/Dhe6rwSjWWu/ · "Seven meets in seven days over Christmas takes some stamina 😅 Hoping someone turned up in an old Ford pickup today."
 - 2026-12-28 · haynes_motor_museum · https://www.instagram.com/p/DhdbSfpgJ5w/ · "A Ford theme should bring out a few Mk1 Escorts. Early start on the 3rd but worth it for that ☕"
 - 2026-12-28 · 2cvgb · https://www.instagram.com/reel/Dha9MtVBklW/ · "The Dyane turning 60 should get a few out of hiding 🎉 Cromer for the National sounds good to us."
+- 2026-12-28 · greatnorthernclassics · https://www.instagram.com/greatnorthernclassics/reel/Dhfpo9iuDX0/ · "Our vote is a Japanese classics day 🇯🇵 Some 80s and 90s JDM would sit nicely next to all the American stuff."
+- 2026-12-28 · angliacarauctions · https://www.instagram.com/angliacarauctions/reel/DhdvIPqjsmj/ · "Can't remember the last time we saw a Magnum on the road 👀 Good to have a 70s Vauxhall in the January sale."
+- 2026-12-28 · themotoristhub · https://www.instagram.com/themotoristhub/p/Dhe6rwSjWWu/ · "Hoping a few big American pickups brave the Yorkshire weather today 🇺🇸 Day three of seven and still going."
+- 2026-12-28 · concourshouse · https://www.instagram.com/concourshouse/p/Dhf_SJChtf0/ · "Paws & Pistons sounds like our kind of day 🐾 Driven on the 3rd is up on Motor Meets for anyone after their first meet of 2027."
+- 2026-12-28 · gbcarjourney · https://www.instagram.com/gbcarjourney/p/DhfEQ55i4rF/ · "A car museum feels like the right place for the last meet of 2026. Curious what the oddest British car in the car park turns out to be 😄"
