@@ -70,3 +70,8 @@ Date · handle · post URL · comment
 - 2026-12-26 · motorsportopia · https://www.instagram.com/p/DhXmjt3xn6D/ · "Have a good break, the sims have earned a rest too 🎮 Any idea yet when the first drift day of 2027 is?"
 - 2026-12-26 · arocoffroad · https://www.instagram.com/p/Dha3UeKgAcF/ · "CCV full already is a good sign for Monday 👍 Hope a few more marshals put their hands up."
 - 2026-12-26 · hampsonauctions · https://www.instagram.com/p/DhWYsT9Oh6B/ · "Keen to see the 2027 calendar when it lands 📅 Any clues on what the new launch is?"
+- 2026-12-28 · greatnorthernclassics · https://www.instagram.com/reel/Dhfpo9iuDX0/ · "A Japanese classics day would get our vote 🇯🇵 Old Celicas and Skylines in those halls would look the part."
+- 2026-12-28 · angliacarauctions · https://www.instagram.com/reel/DhdvIPqjsmj/ · "Had your January sale in today's auctions round-up 🔨 Haven't seen a Magnum in years, that one will get some interest."
+- 2026-12-28 · themotoristhub · https://www.instagram.com/p/Dhe6rwSjWWu/ · "Seven meets in seven days over Christmas takes some stamina 😅 Hoping someone turned up in an old Ford pickup today."
+- 2026-12-28 · haynes_motor_museum · https://www.instagram.com/p/DhdbSfpgJ5w/ · "A Ford theme should bring out a few Mk1 Escorts. Early start on the 3rd but worth it for that ☕"
+- 2026-12-28 · 2cvgb · https://www.instagram.com/reel/Dha9MtVBklW/ · "The Dyane turning 60 should get a few out of hiding 🎉 Cromer for the National sounds good to us."
