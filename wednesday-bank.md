@@ -20,7 +20,7 @@ Use one when the rotation in `PLAYBOOK.md` has nothing strong and confirmed that
 | Who we are (founder carousel) | 23 Dec 2026 (slides `2026-12-23-who-we-are/`, rebuild slide 3 counts) | 3 months | 24 Mar 2027 |
 | Jam-packed map | 22 Oct 2026 | 3 months | 20 Jan 2027 |
 | Rainy day museums | 28 Nov 2026 | 3 months, wet months only | 3 Mar 2027 (or Feb half-term if it's wet) |
-| Weather forecast | never (spare, still unused) | 3 months after first use | now, via `spares/weather-forecast` |
+| Weather forecast | 30 Dec 2026 (slides `2026-12-30-weather-forecast/`, from `spares/used/weather-forecast/`) | 3 months | 31 Mar 2027 |
 | Explainer: autotests | 9 Dec 2026 | 6 months | 9 Jun 2027 |
 | Venue spotlight: same venue again | The Motorist, 22 Oct 2026 | 6 months per venue | 22 Apr 2027 (The Motorist) |
 
