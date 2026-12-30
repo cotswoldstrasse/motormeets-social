@@ -80,3 +80,8 @@ Date · handle · post URL · comment
 - 2026-12-28 · themotoristhub · https://www.instagram.com/themotoristhub/p/Dhe6rwSjWWu/ · "Hoping a few big American pickups brave the Yorkshire weather today 🇺🇸 Day three of seven and still going."
 - 2026-12-28 · concourshouse · https://www.instagram.com/concourshouse/p/Dhf_SJChtf0/ · "Paws & Pistons sounds like our kind of day 🐾 Driven on the 3rd is up on Motor Meets for anyone after their first meet of 2027."
 - 2026-12-28 · gbcarjourney · https://www.instagram.com/gbcarjourney/p/DhfEQ55i4rF/ · "A car museum feels like the right place for the last meet of 2026. Curious what the oddest British car in the car park turns out to be 😄"
+- 2026-12-30 · mathewsonsclassiccarsltd · https://www.instagram.com/reel/DhlCNk3RlNz/ · "Our money's on the E-Type, though Escort prices lately mean we wouldn't bet much on it 😅"
+- 2026-12-30 · refuelsw · https://www.instagram.com/reel/DhirArYH4NS/ · "Hard to say no when the Stig's asking 😄 A midday start on New Year's Day is kind to the heads too."
+- 2026-12-30 · concourshouse · https://www.instagram.com/p/DhlCAQ0NdRs/ · "Back open on the 3rd, no lie-in for the Driven crowd ☕"
+- 2026-12-30 · thepistonclubhq · https://www.instagram.com/p/DhikEPExJ0C/ · "Revs-O-Lutions made us laugh 😄 Breakfast from 7:30 means nobody has an excuse to arrive hungry."
+- 2026-12-30 · goodwoodmotorcircuit · https://www.instagram.com/p/Dhisl_Wl2c8/ · "Watching someone tick off a lifelong dream at Goodwood never gets old 🏁 Hoping the 2027 dates are out soon."
