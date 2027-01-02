@@ -92,3 +92,7 @@ Date · handle · post URL · comment
 - 2027-01-02 · project.drive · https://www.instagram.com/p/DhpbkNShyJJ/ · "A road trip to Spain in September sounds like the one to save up for 🇪🇸 Which roads are you doing out there?"
 - 2027-01-02 · cadwellpark_msv · https://www.instagram.com/p/DhnLWNGRY_R/ · "Rally cars in the day and fireworks at night, not a bad way to close the season 🎆"
 - 2027-01-02 · croftcircuit · https://www.instagram.com/p/DhpG7JlwlRw/ · "Thirty years of the BTCC at Croft 🏁 That'll be a busy August weekend."
+- 2027-01-02 · caffeineandmachine · https://www.instagram.com/caffeineandmachine/p/DhqJ9gKgENg/ · "Slow and easy is about all we can manage after New Year ☕ Good shout opening the Yards this weekend." (second run 2 Jan)
+- 2027-01-02 · triumphuk · https://www.instagram.com/triumphuk/p/DhsCDOQj0BA/ · "Bonneville T40 Black for us 🖤 A 400 with that tank shape would be a lot of fun on B roads." (second run 2 Jan)
+- 2027-01-02 · santapodraceway · https://www.instagram.com/santapodraceway/p/DhodnGaHLG5/ · "A PB this year would be nice, even if ours is just getting off the line without bogging down 😅" (second run 2 Jan)
+- 2027-01-02 · vantomvillage · https://www.instagram.com/vantomvillage/p/DhnhvQ3B3tX/ · "Overdrive Cars & Coffee tomorrow is a good way to kick off 2027 🚗 We had it in our weekend post." (second run 2 Jan)
