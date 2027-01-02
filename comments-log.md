@@ -87,3 +87,8 @@ Date · handle · post URL · comment
 - 2026-12-30 · goodwoodmotorcircuit · https://www.instagram.com/p/Dhisl_Wl2c8/ · "Watching someone tick off a lifelong dream at Goodwood never gets old 🏁 Hoping the 2027 dates are out soon."
 - 2026-12-30 · shuttleworthtrust · https://www.instagram.com/shuttleworthtrust/p/Dhi1QHDhbRN/ · "Last weekend already, that went quick ✨ Is it round the Swiss Garden or through the hangars?" (extra pick from a second run)
 - 2026-12-30 · officialacecafelondon · https://www.instagram.com/officialacecafelondon/p/DhfS4PPTvwC/ · "\"Bring what ya run\" is our kind of dress code 🏍️ 8am on a Sunday is keen though." (extra pick from a second run)
+- 2027-01-02 · manorparkclassics · https://www.instagram.com/p/DhpkIn5jWAv/ · "The red 911 for us. The Charger can come out when the roads are dry 😄"
+- 2027-01-02 · historicsauctions · https://www.instagram.com/p/DhsAUghmewx/ · "March at Ascot will come round quick 🔨 We'll have it on Motor Meets once the catalogue's up."
+- 2027-01-02 · project.drive · https://www.instagram.com/p/DhpbkNShyJJ/ · "A road trip to Spain in September sounds like the one to save up for 🇪🇸 Which roads are you doing out there?"
+- 2027-01-02 · cadwellpark_msv · https://www.instagram.com/p/DhnLWNGRY_R/ · "Rally cars in the day and fireworks at night, not a bad way to close the season 🎆"
+- 2027-01-02 · croftcircuit · https://www.instagram.com/p/DhpG7JlwlRw/ · "Thirty years of the BTCC at Croft 🏁 That'll be a busy August weekend."
